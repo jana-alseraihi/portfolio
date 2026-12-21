@@ -1388,7 +1388,7 @@
   }
 
   /* ---------- INTRO: laptop scroll scene ---------- */
-  #intro{position:relative;height:380vh;}
+  #intro{position:relative;height:400vh;}
   .intro-sticky{position:sticky;top:0;height:100vh;overflow:hidden;direction:ltr;}
   .intro-anchor{position:absolute;left:50%;top:0;width:0;height:0;}
   .intro-stage{position:absolute;left:0;top:0;width:0;height:0;perspective:2800px;perspective-origin:0 -300px;}
@@ -1435,8 +1435,9 @@
 
   /* desktop */
   .os-wall{position:absolute;inset:0;background:
-      radial-gradient(ellipse 60% 55% at 20% 10%, rgba(108,92,227,0.45), transparent 60%),
-      radial-gradient(ellipse 60% 60% at 85% 20%, rgba(47,79,168,0.5), transparent 60%),
+      radial-gradient(ellipse 60% 55% at 20% 10%, rgba(108,92,227,0.5), transparent 60%),
+      radial-gradient(ellipse 60% 60% at 85% 20%, rgba(47,79,168,0.55), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 50% 110%, rgba(134,174,232,0.25), transparent 60%),
       linear-gradient(180deg,#060812 0%,#0B0F28 55%,#10163A 100%);}
   .os-name{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;color:#F4F6FF;font:700 64px/1.1 var(--font-display);letter-spacing:-0.02em;}
   html[lang="ar"] .os-name{font-family:var(--font-arabic);direction:rtl;}
@@ -1444,81 +1445,172 @@
   html[lang="ar"] .os-name .os-caret{margin-left:0;margin-right:6px;}
   @keyframes osBlink{50%{opacity:0;}}
   .os-sub{position:absolute;left:0;right:0;top:calc(40% + 52px);text-align:center;font:400 15px/1 var(--font-mono);color:#B7CFF2;opacity:0;}
-  .os-bar{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:18px;padding:0 18px;background:rgba(10,12,30,0.55);backdrop-filter:blur(10px);color:#dfe4ff;font:500 12px/1 var(--font-body);z-index:20;}
+  .os-bar{position:absolute;left:0;right:0;top:0;height:26px;display:flex;align-items:center;gap:16px;padding:0 14px;background:rgba(14,16,36,0.5);backdrop-filter:blur(14px);color:#eef0ff;font:500 11.5px/1 var(--font-body);z-index:60;}
   .os-bar b{font-weight:700;}
   .os-bar .sp{flex:1;}
-  .os-dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:10px;padding:8px 12px;border-radius:18px;background:rgba(255,255,255,0.14);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.18);z-index:20;}
-  .os-dock i{width:38px;height:38px;border-radius:10px;display:block;}
-  /* windows */
-  .win{position:absolute;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.45),0 0 0 1px rgba(0,0,0,0.12);transform-origin:50% 100%;}
-  .win-title{height:34px;display:flex;align-items:center;gap:10px;padding:0 6px 0 14px;background:#f3f4f8;border-bottom:1px solid #e3e5ee;font:600 12.5px/1 var(--font-body);color:#2a3050;}
-  .win-title .dot{width:10px;height:10px;border-radius:3px;flex:none;}
-  .win-title .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .win-x{width:34px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#4a5072;font-size:16px;transition:background 0.1s ease,color 0.1s ease;}
-  .win-x.is-hit{background:#e5484d;color:#fff;}
-  .win-body{position:absolute;left:0;right:0;top:34px;bottom:0;font-size:12px;}
+  .os-logo{width:12px;height:12px;border-radius:50%;background:conic-gradient(from 200deg,#86AEE8,#8B7CF0,#86AEE8);}
+  .os-ic svg{width:14px;height:14px;display:block;}
+  .os-batt{width:22px;height:11px;border:1.3px solid #eef0ff;border-radius:3px;padding:1px;position:relative;}
+  .os-batt i{display:block;width:78%;height:100%;background:#eef0ff;border-radius:1px;}
+  .os-batt::after{content:"";position:absolute;right:-3.5px;top:3px;width:2px;height:4px;background:#eef0ff;border-radius:0 1px 1px 0;}
+  .os-dock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:9px;padding:7px 10px 9px;border-radius:18px;background:rgba(255,255,255,0.13);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.2);z-index:55;box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+  .dk{position:relative;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 3px 8px rgba(0,0,0,0.25);}
+  .dk svg{width:22px;height:22px;}
+  .dk b{position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,0.85);opacity:0;}
+  .dk.run b{opacity:1;}
+  /* window base */
+  .win{position:absolute;border-radius:11px;overflow:hidden;box-shadow:0 22px 50px rgba(0,0,0,0.5),0 0 0 0.5px rgba(0,0,0,0.4),inset 0 0 0 0.5px rgba(255,255,255,0.12);transform-origin:50% 100%;background:#fff;color:#1d2340;font-family:var(--font-body);}
+  .tl{display:flex;gap:7px;flex:none;}
+  .tl i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.2);}
+  .tl .r{background:#ff5f57;}.tl .y{background:#febc2e;}.tl .g{background:#28c840;}
+  .tl .r.is-hit{background:#e0443e;box-shadow:0 0 0 3px rgba(255,95,87,0.35);}
+  .tl .r.is-hit::after{content:"×";display:block;font:700 10px/11px var(--font-body);color:#4d0000;text-align:center;}
   .muted{color:#7a809c;}
-  .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-weight:600;font-size:10.5px;}
+  .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-weight:600;font-size:10px;white-space:nowrap;}
   .p-ok{background:#e3f6ec;color:#1d7a4a;}.p-wait{background:#fff3dc;color:#9a6400;}.p-rev{background:#ece9ff;color:#5443c9;}
+  .gen-top{height:34px;display:flex;align-items:center;gap:12px;padding:0 10px 0 12px;background:#f4f5f9;border-bottom:1px solid #e4e6ee;}
+  .gen-title{flex:1;font:600 12px/1 var(--font-body);color:#2a3050;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .gen-btn{padding:5px 10px;border-radius:6px;border:1px solid #dcdfea;font:600 10.5px/1 var(--font-body);color:#3a4066;background:#fff;}
+  .gen-btn.pri{background:#2F6FE0;border-color:#2F6FE0;color:#fff;}
   /* spreadsheet */
-  .xs-ribbon{height:30px;display:flex;align-items:center;gap:16px;padding:0 14px;border-bottom:1px solid #e6e8f0;color:#4a5072;font-weight:500;}
-  .xs-ribbon span:first-child{color:#5443c9;font-weight:700;border-bottom:2px solid #6C5CE3;padding-bottom:6px;margin-top:8px;}
-  .xs-fx{height:26px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #e6e8f0;font-family:var(--font-mono);font-size:11px;color:#4a5072;}
-  .xs-fx b{color:#5443c9;}
-  .xs-main{position:absolute;left:0;right:0;top:56px;bottom:0;display:flex;}
-  .xs-grid{flex:1.5;border-right:1px solid #e6e8f0;overflow:hidden;}
-  .xs-grid table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
-  .xs-grid th,.xs-grid td{border:1px solid #edeff5;padding:6px 6px;text-align:left;white-space:nowrap;}
-  .xs-grid th{background:#f6f7fb;color:#7a809c;font-weight:600;font-size:10.5px;}
-  .xs-grid td.h{background:#eef0ff;color:#2a3050;font-weight:700;}
-  .xs-grid td.sel{outline:2px solid #6C5CE3;outline-offset:-2px;}
-  .xs-dash{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fafbff;}
-  .xs-kpis{display:flex;gap:8px;}
-  .xs-kpi{flex:1;background:#fff;border:1px solid #e6e8f0;border-radius:8px;padding:8px;font-size:10.5px;}
-  .xs-kpi b{display:block;font:700 18px/1.3 var(--font-display);color:#2a3050;}
-  .xs-card{background:#fff;border:1px solid #e6e8f0;border-radius:8px;padding:10px;flex:1;display:flex;flex-direction:column;}
-  .xs-card h5{font-size:12px;color:#2a3050;margin:0 0 8px;}
-  .xs-bars{flex:1;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #e6e8f0;padding-bottom:2px;}
-  .xs-bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#8B7CF0,#5C86D6);}
-  .xs-lbl{display:flex;gap:8px;margin-top:4px;color:#7a809c;font-size:9.5px;}
+  .win-xl{background:#fff;}
+  .xl-top{height:34px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#1E7145;color:#fff;}
+  .xl-title{flex:1;text-align:center;font:400 12px/1 var(--font-body);}
+  .xl-title b{font-weight:600;}
+  .xl-title span{opacity:0.75;}
+  .xl-share{padding:5px 11px;border-radius:6px;background:rgba(255,255,255,0.18);font:600 11px/1 var(--font-body);}
+  .xl-tabs{height:28px;display:flex;align-items:flex-end;gap:2px;padding:0 10px;background:#f3f3f3;font:500 11.5px/1 var(--font-body);color:#3b3b3b;}
+  .xl-tabs span{padding:8px 10px;}
+  .xl-tabs span.on{color:#1E7145;font-weight:700;box-shadow:inset 0 -2.5px 0 #1E7145;}
+  .xl-ribbon{height:52px;display:flex;gap:0;padding:4px 8px;background:#f8f8f8;border-bottom:1px solid #e1e1e1;}
+  .xl-ribbon .grp{display:flex;gap:2px;padding:0 8px;border-right:1px solid #e1e1e1;}
+  .rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 6px;color:#2b5e46;}
+  .rb svg{width:19px;height:19px;}
+  .rb em{font:400 9.5px/1 var(--font-body);color:#444;font-style:normal;white-space:nowrap;}
+  .xl-fx{height:26px;display:flex;align-items:center;border-bottom:1px solid #e1e1e1;font:400 11px/1 var(--font-body);color:#333;}
+  .xl-fx .nb{width:62px;padding:0 8px;border-right:1px solid #e1e1e1;line-height:26px;}
+  .xl-fx .fx{width:34px;text-align:center;font-style:italic;color:#888;border-right:1px solid #e1e1e1;line-height:26px;}
+  .xl-fx .f{padding-left:10px;font-family:var(--font-mono);font-size:11px;}
+  .xl-grid{position:absolute;left:0;right:0;top:140px;bottom:28px;overflow:hidden;}
+  .xl-grid > table{border-collapse:collapse;font:400 11px/1 var(--font-body);font-variant-numeric:tabular-nums;table-layout:fixed;}
+  .xl-grid > table th,.xl-grid > table td{height:21px;border:1px solid #e3e3e3;padding:0 6px;white-space:nowrap;overflow:hidden;}
+  .xl-grid > table th{background:#f3f3f3;color:#666;font-weight:400;text-align:center;width:28px;}
+  .xl-grid > table tr.cols th{height:19px;}
+  .xl-grid > table td{width:82px;}
+  .xl-grid > table tr.hdr td{background:#1E7145;color:#fff;font-weight:600;}
+  .xl-grid > table tr:nth-child(2n+4) td:not([style]){background-color:#eef6f1;}
+  .xl-grid td.num{text-align:right;}
+  .xl-grid td.bar{position:relative;}
+  .xl-grid td.bar i{position:absolute;left:2px;top:3px;bottom:3px;background:linear-gradient(90deg,#7fb3e8,#cfe2f7);border-radius:1px;}
+  .xl-grid td.bar span{position:relative;}
+  .xl-grid td .up{color:#1e8e5a;font-size:8px;}.xl-grid td .eq{color:#d9a400;font-size:8px;}
+  .xl-grid td.sel{outline:2px solid #1E7145;outline-offset:-2px;}
+  .xl-chart{position:absolute;left:640px;top:8px;width:230px;height:176px;background:#fff;border:1px solid #d6d6d6;box-shadow:0 2px 6px rgba(0,0,0,0.08);padding:9px 10px;display:flex;flex-direction:column;}
+  .xl-chart-h{font:600 10.5px/1.2 var(--font-body);color:#333;margin-bottom:8px;}
+  .xs-bars{flex:1;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #ddd;padding-bottom:1px;}
+  .xs-bars i{flex:1;background:#2F8F5E;border-radius:1px 1px 0 0;}
+  .xs-lbl{display:flex;gap:6px;margin-top:3px;color:#777;font:400 8.5px/1 var(--font-body);}
   .xs-lbl span{flex:1;text-align:center;}
+  .xl-pivot{position:absolute;left:640px;top:194px;width:230px;background:#fff;border:1px solid #d6d6d6;padding:9px 10px;box-shadow:0 2px 6px rgba(0,0,0,0.08);}
+  .xl-pivot table{width:100%;border-collapse:collapse;font:400 10.5px/1 var(--font-body);}
+  .xl-pivot td{padding:4px 2px;border-bottom:1px solid #eee;}
+  .xl-pivot td:last-child{text-align:right;}
+  .xl-pivot tr.t td{font-weight:700;border-top:1.5px solid #1E7145;border-bottom:none;}
+  .xl-sheets{position:absolute;left:0;right:0;bottom:0;height:28px;display:flex;align-items:center;gap:2px;padding:0 10px;background:#f3f3f3;border-top:1px solid #e1e1e1;font:500 11px/1 var(--font-body);color:#444;}
+  .xl-sheets span{padding:7px 11px;}
+  .xl-sheets span.on{background:#fff;color:#1E7145;font-weight:700;box-shadow:inset 0 -2.5px 0 #1E7145;}
+  .xl-sheets .sp{flex:1;}
+  .xl-sheets .st{color:#666;font-weight:400;font-size:10.5px;}
   /* code editor */
-  .ed{display:flex;height:100%;background:#0d1124;color:#c9d3f5;font:12.5px/1.7 var(--font-mono);}
-  .ed-side{width:150px;background:#0a0d1d;border-right:1px solid #1c2244;padding:10px 0;font-family:var(--font-body);font-size:11.5px;color:#8a93bf;}
-  .ed-side div{padding:3px 14px;white-space:nowrap;}
+  .win-ed{background:#0d1124;}
+  .ed-top{height:30px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#0a0d1d;border-bottom:1px solid #1c2244;}
+  .ed-title{flex:1;text-align:center;margin-right:45px;font:500 11px/1 var(--font-body);color:#8a93bf;}
+  .ed{position:absolute;left:0;right:0;top:30px;bottom:22px;display:flex;color:#c9d3f5;font:11.5px/1.65 var(--font-mono);}
+  .ed-act{width:38px;background:#080b19;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:10px;color:#4c5585;}
+  .ed-act i{display:block;width:18px;height:18px;}
+  .ed-act i.on{color:#e6e9ff;}
+  .ed-act svg{width:18px;height:18px;}
+  .ed-side{width:118px;background:#0a0d1d;border-right:1px solid #1c2244;padding:8px 0;font:400 11px/1.9 var(--font-body);color:#8a93bf;}
+  .ed-side div{padding:0 10px;white-space:nowrap;}
   .ed-side div.on{background:#1b2150;color:#e6e9ff;}
-  .ed-side .h{font-size:10px;letter-spacing:0.08em;color:#5d6694;padding-bottom:6px;}
+  .ed-side .h{font-size:9.5px;letter-spacing:0.08em;color:#5d6694;}
   .ed-main{flex:1;display:flex;flex-direction:column;min-width:0;}
-  .ed-tabs{display:flex;height:30px;background:#0a0d1d;border-bottom:1px solid #1c2244;font-family:var(--font-body);font-size:11.5px;}
-  .ed-tabs span{padding:8px 14px;color:#6f78a6;border-right:1px solid #1c2244;}
-  .ed-tabs span.on{background:#0d1124;color:#e6e9ff;box-shadow:inset 0 2px 0 #8B7CF0;}
-  .ed-code{flex:1;padding:8px 0;white-space:pre;overflow:hidden;}
-  .ed-code .ln{display:inline-block;width:38px;padding-right:12px;text-align:right;color:#3d4573;}
-  .ed-code .cur{background:rgba(139,124,240,0.10);display:block;}
-  .tk-k{color:#c792ea;}.tk-f{color:#82aaff;}.tk-s{color:#c3e88d;}.tk-c{color:#5d6694;font-style:italic;}.tk-n{color:#f78c6c;}.tk-p{color:#89ddff;}
-  .ed-caret{display:inline-block;width:2px;height:15px;vertical-align:-3px;background:#B7CFF2;animation:osBlink 1s steps(1) infinite;}
-  .ed-term{height:74px;border-top:1px solid #1c2244;background:#090c1b;padding:8px 14px;font-size:11.5px;color:#8a93bf;}
+  .ed-tabs{display:flex;height:26px;background:#0a0d1d;border-bottom:1px solid #1c2244;font:400 11px/1 var(--font-body);}
+  .ed-tabs span{padding:7px 12px;color:#6f78a6;border-right:1px solid #1c2244;}
+  .ed-tabs span.on{background:#0d1124;color:#e6e9ff;box-shadow:inset 0 1.5px 0 #8B7CF0;}
+  .ed-code{flex:1;padding:6px 0;white-space:pre;overflow:hidden;}
+  .ed-code .ln{display:inline-block;width:30px;padding-right:10px;text-align:right;color:#3d4573;}
+  .ed-code .cur{background:rgba(139,124,240,0.1);display:block;}
+  .tk-k{color:#c792ea;}.tk-f{color:#82aaff;}.tk-s{color:#c3e88d;}.tk-c{color:#5d6694;font-style:italic;}.tk-n{color:#f78c6c;}
+  .ed-caret{display:inline-block;width:2px;height:14px;vertical-align:-3px;background:#B7CFF2;animation:osBlink 1s steps(1) infinite;}
+  .ed-term{height:50px;border-top:1px solid #1c2244;background:#090c1b;padding:6px 12px;font-size:10.5px;line-height:1.7;color:#c9d3f5;}
   .ed-term .ok{color:#7ee2a8;}
-  /* systems */
-  .sy{display:flex;height:100%;}
-  .sy-side{width:150px;background:#f6f7fb;border-right:1px solid #e6e8f0;padding:10px 8px;display:flex;flex-direction:column;gap:3px;}
-  .sy-side div{padding:6px 8px;border-radius:6px;color:#4a5072;font-weight:500;display:flex;gap:7px;align-items:center;}
-  .sy-side div.on{background:#ece9ff;color:#5443c9;font-weight:600;}
-  .sy-side div::before{content:"";width:12px;height:10px;border-radius:2px;background:currentColor;opacity:0.5;flex:none;}
-  .sy-main{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;}
-  .sy-h{display:flex;align-items:center;justify-content:space-between;}
-  .sy-h b{font:700 14px/1.2 var(--font-display);color:#1d2340;}
-  .sy-search{border:1px solid #e3e5ee;border-radius:7px;padding:6px 10px;color:#9aa0b8;}
-  .sy-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px solid #f0f1f6;}
-  .sy-row .f{width:20px;height:24px;border-radius:3px;flex:none;}
-  .sy-row .n{flex:1;font-weight:500;color:#2a3050;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .sy-ai{width:180px;border-left:1px solid #e6e8f0;background:linear-gradient(180deg,#f7f5ff,#fff);padding:12px;display:flex;flex-direction:column;gap:8px;}
-  .sy-ai .q{align-self:flex-end;background:#6C5CE3;color:#fff;border-radius:10px 10px 2px 10px;padding:7px 9px;}
-  .sy-ai .a{background:#fff;border:1px solid #e3e5ee;border-radius:10px 10px 10px 2px;padding:7px 9px;color:#2a3050;}
-  .sy-steps{display:flex;align-items:center;gap:6px;}
-  .sy-steps span{flex:1;text-align:center;padding:5px 0;border-radius:6px;background:#f3f4f8;color:#7a809c;font-weight:600;font-size:10.5px;}
+  .muted2{color:#5d6694;}
+  .ed-status{position:absolute;left:0;right:0;bottom:0;height:22px;display:flex;align-items:center;gap:14px;padding:0 10px;background:#5b4bd6;color:#fff;font:500 10px/1 var(--font-body);}
+  .ed-status .sp{flex:1;}
+  /* flow designer */
+  .win-fl{background:#f6f7fb;}
+  .fl-canvas{position:absolute;left:0;right:0;top:34px;bottom:0;display:flex;flex-direction:column;align-items:center;padding-top:12px;
+    background-image:radial-gradient(circle,#d5d8e4 1px,transparent 1.3px);background-size:14px 14px;}
+  .fl-node{position:relative;width:250px;display:flex;align-items:center;gap:9px;padding:7px 9px;background:#fff;border:1px solid #dfe2ec;border-radius:8px;box-shadow:0 2px 6px rgba(20,30,70,0.06);transition:border-color 0.2s ease, box-shadow 0.2s ease;}
+  .fl-ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;}
+  .fl-ic svg{width:15px;height:15px;}
+  .fl-t{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .fl-t b{font:600 11px/1.2 var(--font-body);color:#1d2340;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fl-t em{font:400 9.5px/1.2 var(--font-body);color:#7a809c;font-style:normal;}
+  .fl-ok{position:absolute;right:-7px;top:-7px;width:16px;height:16px;border-radius:50%;background:#1e8e5a;color:#fff;font:700 9px/16px var(--font-body);text-align:center;opacity:0;transform:scale(0.5);transition:opacity 0.2s ease, transform 0.2s ease;}
+  .fl-node.done{border-color:#8fd3ae;box-shadow:0 0 0 3px rgba(30,142,90,0.12);}
+  .fl-node.done .fl-ok{opacity:1;transform:none;}
+  .fl-line{display:block;width:1.5px;height:12px;background:#b6bbcc;}
+  .fl-split{width:280px;height:12px;position:relative;display:flex;justify-content:center;}
+  .fl-split::after{content:"";position:absolute;left:62px;right:62px;bottom:0;height:1.5px;background:#b6bbcc;}
+  .fl-row{display:flex;gap:12px;margin-top:0;}
+  .fl-row .fl-node{width:190px;}
+  /* browser */
+  .win-br{background:#fff;}
+  .br-top{height:32px;display:flex;align-items:flex-end;gap:4px;padding:0 10px;background:#e8eaf2;}
+  .br-top .tl{align-self:center;margin-right:8px;}
+  .br-tab{padding:7px 12px;border-radius:8px 8px 0 0;font:500 10.5px/1 var(--font-body);color:#5a6080;display:flex;align-items:center;gap:6px;}
+  .br-tab.on{background:#fff;color:#1d2340;}
+  .br-tab i{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#8B7CF0,#5C86D6);}
+  .br-plus{padding:7px 6px;color:#7a809c;font:500 13px/1 var(--font-body);}
+  .br-bar{height:32px;display:flex;align-items:center;gap:10px;padding:0 10px;border-bottom:1px solid #e6e8f0;}
+  .br-nav{display:flex;gap:6px;color:#7a809c;}
+  .br-nav svg{width:14px;height:14px;}
+  .br-url{flex:1;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#f0f2f8;font:400 10.5px/1 var(--font-body);color:#3a4066;}
+  .br-url svg{width:11px;height:11px;color:#1e8e5a;}
+  .br-page{position:absolute;left:0;right:0;top:64px;bottom:0;background:linear-gradient(160deg,#0B0F28,#1b1f4d);color:#F4F6FF;}
+  .br-nv{display:flex;align-items:center;gap:14px;padding:10px 16px;font:500 10px/1 var(--font-body);color:#B7CFF2;}
+  .br-nv b{flex:1;font:700 13px/1 var(--font-display);color:#fff;}
+  .br-cta{padding:5px 10px;border-radius:999px;background:#6C5CE3;color:#fff;}
+  .br-hero{display:flex;gap:16px;padding:6px 16px;align-items:center;}
+  .br-hero h6{margin:0 0 6px;font:700 20px/1.15 var(--font-display);color:#fff;}
+  .br-hero p{margin:0 0 12px;font:400 11px/1.4 var(--font-body);color:#B7CFF2;}
+  .br-btn{display:inline-block;padding:7px 13px;border-radius:7px;background:linear-gradient(90deg,#8B7CF0,#5C86D6);font:600 10.5px/1 var(--font-body);}
+  .br-card{flex:none;width:150px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;gap:6px;font-size:10px;}
+  .br-card .muted{color:#9FACD6;}
+  .br-card b{font:700 28px/1 var(--font-display);}
+  .br-prog{height:5px;border-radius:3px;background:rgba(255,255,255,0.12);overflow:hidden;}
+  .br-prog i{display:block;height:100%;width:86%;background:linear-gradient(90deg,#8B7CF0,#86AEE8);}
+  /* approvals */
+  .ap-body{padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:11px;}
+  .ap-h{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .ap-h b{font:700 12.5px/1.2 var(--font-display);}
+  .sy-steps{display:flex;gap:5px;}
+  .sy-steps span{flex:1;text-align:center;padding:5px 0;border-radius:6px;background:#f1f2f7;color:#7a809c;font:600 10px/1 var(--font-body);transition:background 0.2s ease,color 0.2s ease;}
   .sy-steps span.d{background:#6C5CE3;color:#fff;}
-  .os-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:50;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));transform-origin:3px 2px;}
+  .sy-row{display:flex;align-items:center;gap:10px;padding:6px 2px;border-bottom:1px solid #f0f1f6;}
+  .sy-row .n{flex:1;font-weight:500;color:#2a3050;}
+  /* notifications */
+  .nt-stack{position:absolute;right:10px;top:34px;width:258px;display:flex;flex-direction:column;gap:8px;z-index:58;}
+  .nt{display:flex;gap:10px;padding:10px 11px;border-radius:14px;background:rgba(246,247,252,0.86);backdrop-filter:blur(20px);box-shadow:0 10px 26px rgba(0,0,0,0.28),inset 0 0 0 0.5px rgba(255,255,255,0.6);opacity:0;transform:translateX(110%);font-family:var(--font-body);}
+  .nt-ic{width:30px;height:30px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;}
+  .nt-ic svg{width:17px;height:17px;}
+  .nt-tx{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:10.5px;color:#3a4066;}
+  .nt-app{display:flex;justify-content:space-between;font-size:9.5px;color:#7a809c;text-transform:uppercase;letter-spacing:0.04em;}
+  .nt-app em{font-style:normal;text-transform:none;letter-spacing:0;}
+  .nt-tx b{font:600 11.5px/1.2 var(--font-body);color:#1d2340;}
+  .os-cursor{position:absolute;left:0;top:0;width:20px;height:20px;z-index:70;opacity:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.5));transform-origin:3px 2px;}
   /* overlay ui */
   .intro-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:400 12px/1 var(--font-mono);color:var(--text-dim);}
   html[lang="ar"] .intro-hint{font-family:var(--font-arabic);}
@@ -1609,28 +1701,83 @@
               <div class="lt-screen">
                 <div class="lt-on" id="lt-on" aria-hidden="true">
                   <div class="os-wall"></div>
-                  <div class="os-bar"><b>Jana's Workspace</b><span>File</span><span>Edit</span><span>View</span><span class="sp"></span><span>Mon 9:41</span></div>
+                  <div class="os-bar"><span class="os-logo"></span><b id="os-app">Spreadsheet</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span class="sp"></span><span class="os-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0"/><circle cx="12" cy="19.3" r="0.6"/></svg></span><span class="os-batt"><i></i></span><span>Mon 21 Dec&nbsp;&nbsp;9:41</span></div>
                   <div class="os-name"><span id="os-name"></span><span class="os-caret"></span></div>
                   <div class="os-sub" id="os-sub">OT · Cybersecurity · Digital Transformation</div>
-                  <div class="win" id="w-appr" style="left:520px;top:300px;width:420px;height:230px;z-index:25"><div class="win-title"><span class="dot" style="background:#86AEE8"></span><span class="t">Approval Workflows</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy-main"><div class="sy-h"><b>Request #A-1042</b><span class="pill p-wait">Pending</span></div><div class="sy-steps"><span class="d">Submitted</span><span class="d">Supervisor</span><span>Manager</span><span>Done</span></div><div class="sy-row"><span class="n">Software installation</span><span class="pill p-ok">Approved</span></div><div class="sy-row"><span class="n">Remote access to OT network</span><span class="pill p-rev">In review</span></div></div></div></div>
-                  <div class="win" id="w-docs" style="left:470px;top:78px;width:470px;height:330px;z-index:20"><div class="win-title"><span class="dot" style="background:#5C86D6"></span><span class="t">Records & Document System</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy"><div class="sy-main"><div class="sy-h"><b>Inspection reports</b><span class="pill p-rev">1,284 files</span></div><div class="sy-search">Search by tag, unit or date…</div><div class="sy-row"><span class="f" style="background:#e5484d"></span><span class="n">Unit-3_Inspection_Q3.pdf</span></div><div class="sy-row"><span class="f" style="background:#1d7a4a"></span><span class="n">Asset_Register_2026.xlsx</span></div><div class="sy-row"><span class="f" style="background:#5C86D6"></span><span class="n">Turnaround_Scope_Rev4.docx</span></div></div><div class="sy-ai"><b style="color:#5443c9">AI Assistant</b><div class="q">Latest Unit 3 report?</div><div class="a">Unit-3_Inspection_Q3.pdf, approved 12 Nov.</div></div></div></div></div>
-                  <div class="win" id="w-ed" style="left:26px;top:42px;width:640px;height:480px;z-index:30"><div class="win-title"><span class="dot" style="background:#8B7CF0"></span><span class="t">approvals — Code</span><span class="win-x">✕</span></div><div class="win-body"><div class="ed"><div class="ed-side"><div class="h">EXPLORER</div><div>▾ approvals</div><div class="on">&nbsp;&nbsp;workflow.js</div><div>&nbsp;&nbsp;notify.js</div><div>&nbsp;&nbsp;db.js</div><div>▸ event-app</div><div>▸ voting-site</div><div>▸ records-system</div></div><div class="ed-main"><div class="ed-tabs"><span class="on">workflow.js</span><span>notify.js</span></div><div class="ed-code"><span class="ln">1</span><span class="tk-c">// Approval workflow: replaces paper forms and email chains</span>
-<span class="ln">2</span><span class="tk-k">const</span> steps = [<span class="tk-s">'Submitted'</span>, <span class="tk-s">'Supervisor'</span>, <span class="tk-s">'Manager'</span>, <span class="tk-s">'Done'</span>];
-<span class="ln">3</span><span class="tk-k">export async function</span> <span class="tk-f">submitRequest</span>(form) {
-<span class="ln">4</span>  <span class="tk-k">const</span> request = <span class="tk-k">await</span> db.requests.<span class="tk-f">add</span>({
-<span class="ln">5</span>    ...form, status: <span class="tk-s">'Pending'</span>, step: <span class="tk-n">0</span>
-<span class="ln">6</span>  });
-<span class="ln">7</span>  <span class="tk-k">await</span> <span class="tk-f">notify</span>(request.approver, <span class="tk-s">`New request #${request.id}`</span>);
-<span class="ln">8</span>  <span class="tk-k">return</span> request;
-<span class="ln">9</span>}
-<span class="ln">10</span><span class="tk-k">export function</span> <span class="tk-f">approve</span>(request) {
-<span class="ln">11</span>  request.step = Math.<span class="tk-f">min</span>(request.step + <span class="tk-n">1</span>, steps.length - <span class="tk-n">1</span>);
-<span class="ln">12</span>  <span class="tk-k">return</span> steps[request.step];
-<span class="ln">13</span>}
-<span class="cur"><span class="ln">14</span><span id="ed-typed"></span><span class="ed-caret"></span></span></div><div class="ed-term">$ npm run deploy<br><span id="ed-out" style="opacity:0"><span class="ok">✓</span> Build passed · approvals deployed to production</span></div></div></div></div></div>
-                  <div class="win" id="w-xs" style="left:70px;top:52px;width:830px;height:470px;z-index:40"><div class="win-title"><span class="dot" style="background:#6C5CE3"></span><span class="t">security_metrics_2026.xlsx — Cybersecurity Dashboard</span><span class="win-x">✕</span></div><div class="win-body"><div class="xs-ribbon"><span>Home</span><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span></div><div class="xs-fx"><b>F9</b><span>fx</span><span>=ROUND(AVERAGE(Controls!B2:B40),1)</span></div><div class="xs-main"><div class="xs-grid"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td class="h">Month</td><td class="h">Phishing %</td><td class="h">Patching</td><td class="h">Incidents</td><td class="h">MTTR (h)</td><td class="h">Maturity</td></tr><tr><th>2</th><td>Jan 2026</td><td>12.4%</td><td>81%</td><td>14</td><td>9.5</td><td>2.6</td></tr><tr><th>3</th><td>Feb 2026</td><td>10.9%</td><td>84%</td><td>12</td><td>8.7</td><td>2.7</td></tr><tr><th>4</th><td>Mar 2026</td><td>9.1%</td><td>86%</td><td>11</td><td>7.9</td><td>2.9</td></tr><tr><th>5</th><td>Apr 2026</td><td>7.8%</td><td>88%</td><td>9</td><td>7.1</td><td>3.0</td></tr><tr><th>6</th><td>May 2026</td><td>6.5%</td><td>90%</td><td>8</td><td>6.4</td><td>3.1</td></tr><tr><th>7</th><td>Jun 2026</td><td>5.6%</td><td>92%</td><td>7</td><td>5.8</td><td>3.2</td></tr><tr><th>8</th><td>Jul 2026</td><td>4.8%</td><td>93%</td><td>6</td><td>5.1</td><td>3.3</td></tr><tr><th>9</th><td>Aug 2026</td><td>4.2%</td><td>94%</td><td>5</td><td>4.6</td><td class=sel>3.4</td></tr><tr><th>10</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>11</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div><div class="xs-dash"><div class="xs-kpis"><div class="xs-kpi"><span class="muted">Maturity</span><b>3.4 / 5</b></div><div class="xs-kpi"><span class="muted">Patching</span><b>94%</b></div><div class="xs-kpi"><span class="muted">Phishing</span><b>4.2%</b></div></div><div class="xs-card"><h5>Security incidents per month</h5><div class="xs-bars"><i data-h="1.00"></i><i data-h="0.86"></i><i data-h="0.79"></i><i data-h="0.64"></i><i data-h="0.57"></i><i data-h="0.50"></i><i data-h="0.43"></i><i data-h="0.36"></i></div><div class="xs-lbl"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div></div></div></div></div></div>
-                  <div class="os-dock"><i style="background:linear-gradient(135deg,#86AEE8,#2F4FA8)"></i><i style="background:linear-gradient(135deg,#8B7CF0,#6C5CE3)"></i><i style="background:linear-gradient(135deg,#B7CFF2,#5C86D6)"></i><i style="background:linear-gradient(135deg,#6C5CE3,#10163A)"></i><i style="background:linear-gradient(135deg,#e4e6ea,#9fa4b4)"></i></div>
-                  <svg class="os-cursor" id="os-cursor" viewBox="0 0 24 24"><path d="M3 2l15 11-6.5 1 3.8 7.4-2.6 1.3-3.8-7.5L3 20z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                  <div class="win win-ed" id="w-ed" style="left:18px;top:38px;width:490px;height:322px;z-index:30">
+  <div class="ed-top"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="ed-title">workflow.js — approvals</span></div>
+  <div class="ed">
+    <div class="ed-act"><i class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h7l4 4v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M15 3.5v4h4"/></svg></i><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></i><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6h4a4 4 0 0 1 4 4"/></svg></i><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M4 13h3M17 13h3M5 8l2.5 2M19 8l-2.5 2M5 19l2.5-2M19 19l-2.5-2"/></svg></i><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></i></div>
+    <div class="ed-side"><div class="h">EXPLORER</div><div>▾ approvals</div><div class="on">&nbsp;&nbsp;workflow.js</div><div>&nbsp;&nbsp;notify.js</div><div>▸ event-app</div><div>▸ voting-site</div></div>
+    <div class="ed-main"><div class="ed-tabs"><span class="on">workflow.js</span><span>notify.js</span></div>
+      <div class="ed-code"><span class="ln">1</span><span class="tk-c">// Approval workflow: replaces paper forms</span>
+<span class="ln">2</span><span class="tk-k">export async function</span> <span class="tk-f">submitRequest</span>(form) {
+<span class="ln">3</span>  <span class="tk-k">const</span> req = <span class="tk-k">await</span> db.requests.<span class="tk-f">add</span>({
+<span class="ln">4</span>    ...form, status: <span class="tk-s">'Pending'</span>
+<span class="ln">5</span>  });
+<span class="ln">6</span>  <span class="tk-k">await</span> <span class="tk-f">notify</span>(req.approver, req.id);
+<span class="ln">7</span>  <span class="tk-k">return</span> req;
+<span class="ln">8</span>}
+<span class="cur"><span class="ln">9</span><span id="ed-typed"></span><span class="ed-caret"></span></span></div>
+      <div class="ed-term"><span class="muted2">$</span> npm run deploy<br><span id="ed-out" style="opacity:0"><span class="ok">✓</span> Build passed · deployed to production</span></div>
+    </div>
+  </div>
+  <div class="ed-status"><span>⎇ main</span><span>✓ 0&nbsp;&nbsp;⚠ 0</span><span class="sp"></span><span>Ln 9, Col 1</span><span>JavaScript</span></div>
+</div>
+                  <div class="win win-fl" id="w-fl" style="left:470px;top:52px;width:478px;height:330px;z-index:25">
+  <div class="gen-top"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="gen-title">Flow designer — Weekly report automation</span><span class="gen-btn">Test</span><span class="gen-btn pri">Save</span></div>
+  <div class="fl-canvas">
+    <div class="fl-node" id="fl-1"><span class="fl-ic" style="background:#2F6FE0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><span class="fl-t"><b>When a new response is submitted</b><em>Trigger · Request form</em></span><span class="fl-ok">✓</span></div>
+    <span class="fl-line"></span>
+    <div class="fl-node" id="fl-2"><span class="fl-ic" style="background:#1E8E5A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg></span><span class="fl-t"><b>Append rows to report</b><em>Excel · Security Metrics 2026</em></span><span class="fl-ok">✓</span></div>
+    <span class="fl-line"></span>
+    <div class="fl-node" id="fl-3"><span class="fl-ic" style="background:#6C5CE3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></svg></span><span class="fl-t"><b>Start and wait for an approval</b><em>Approvals · Supervisor</em></span><span class="fl-ok">✓</span></div>
+    <div class="fl-split"><span class="fl-line"></span></div>
+    <div class="fl-row"><div class="fl-node" id="fl-4"><span class="fl-ic" style="background:#0F8A8A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg></span><span class="fl-t"><b>Update list item</b><em>Records system</em></span><span class="fl-ok">✓</span></div><div class="fl-node" id="fl-5"><span class="fl-ic" style="background:#D9822B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="fl-t"><b>Send email</b><em>Notify requester</em></span><span class="fl-ok">✓</span></div></div>
+  </div>
+</div>
+                  <div class="win win-br" id="w-br" style="left:44px;top:292px;width:470px;height:258px;z-index:35">
+  <div class="br-top"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="br-tab on"><i></i>Tech Day 2026 · Register</span><span class="br-tab">Voting</span><span class="br-plus">+</span></div>
+  <div class="br-bar"><span class="br-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg></span><span class="br-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span>tech-day-registration.web.app</span></span></div>
+  <div class="br-page">
+    <div class="br-nv"><b>TechDay</b><span>Agenda</span><span>Speakers</span><span class="br-cta">Register</span></div>
+    <div class="br-hero"><div><h6>Annual Tech Day 2026</h6><p>Workshops on networks, AI and data.</p><span class="br-btn">Reserve a seat</span></div>
+      <div class="br-card"><span class="muted">Registered</span><b id="br-count">276</b><span class="br-prog"><i></i></span><span class="muted">Seats filling fast</span></div></div>
+  </div>
+</div>
+                  <div class="win win-ap" id="w-ap" style="left:540px;top:338px;width:406px;height:214px;z-index:28">
+  <div class="gen-top"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="gen-title">Approvals</span></div>
+  <div class="ap-body">
+    <div class="ap-h"><b>Request #A-1042 · Remote access</b><span class="pill p-wait" id="ap-pill">Pending</span></div>
+    <div class="sy-steps"><span class="d">Submitted</span><span class="d">Supervisor</span><span id="ap-step">Manager</span><span>Done</span></div>
+    <div class="sy-row"><span class="n">Software installation</span><span class="pill p-ok">Approved</span></div>
+    <div class="sy-row"><span class="n">New contractor account</span><span class="pill p-rev">In review</span></div>
+  </div>
+</div>
+                  <div class="win win-xl" id="w-xs" style="left:40px;top:40px;width:888px;height:500px;z-index:40">
+  <div class="xl-top"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="xl-title"><b>Security Metrics 2026</b><span>.xlsx · Saved</span></span><span class="xl-share">Share</span></div>
+  <div class="xl-tabs"><span>File</span><span class="on">Home</span><span>Insert</span><span>Page Layout</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span><span>Automate</span></div>
+  <div class="xl-ribbon">
+    <div class="grp"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15.5 13.5 7l3.5 3.5L8.5 19H5z"/><path d="M15 5.5 18.5 9"/></svg><em>Paste</em></span><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg><em>Bold</em></span></div>
+    <div class="grp"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/><path d="M13 7.5h7M4 16.5h7"/></svg><em>Conditional</em></span><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M10 10v9"/></svg><em>Format as Table</em></span></div>
+    <div class="grp"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M4 17l3 3 3-3M14 6h6M14 11h4.5M14 16h3"/></svg><em>Sort</em></span><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg><em>Filter</em></span></div>
+    <div class="grp"><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M9 4v16M13 13h4v4"/></svg><em>PivotTable</em></span><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5H7l6 7-6 7h10"/></svg><em>AutoSum</em></span><span class="rb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg><em>Chart</em></span></div>
+  </div>
+  <div class="xl-fx"><span class="nb">G9</span><span class="fx">fx</span><span class="f">=XLOOKUP(MAX(B2:B9), B2:B9, F2:F9)</span></div>
+  <div class="xl-grid"><table>
+    <tr class="cols"><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+    <tr class="hdr"><th>1</th><td>Month</td><td>Phishing click %</td><td>Patch compliance</td><td>Incidents</td><td>MTTR (h)</td><td>Maturity</td><td></td></tr>
+    <tr><th>2</th><td>Jan-26</td><td class="num" style="background:rgb(248,214,214)">12.4%</td><td class="num bar"><i style="width:37%"></i><span>81%</span></td><td class="num">14</td><td class="num">9.5</td><td class="num"><b class="eq">▶</b> 2.6</td><td></td></tr><tr><th>3</th><td>Feb-26</td><td class="num" style="background:rgb(241,218,215)">10.9%</td><td class="num bar"><i style="width:47%"></i><span>84%</span></td><td class="num">12</td><td class="num">8.7</td><td class="num"><b class="up">▲</b> 2.7</td><td></td></tr><tr><th>4</th><td>Mar-26</td><td class="num" style="background:rgb(234,224,217)">9.1%</td><td class="num bar"><i style="width:53%"></i><span>86%</span></td><td class="num">11</td><td class="num">7.9</td><td class="num"><b class="up">▲</b> 2.9</td><td></td></tr><tr><th>5</th><td>Apr-26</td><td class="num" style="background:rgb(228,229,218)">7.8%</td><td class="num bar"><i style="width:60%"></i><span>88%</span></td><td class="num">9</td><td class="num">7.1</td><td class="num"><b class="up">▲</b> 3.0</td><td></td></tr><tr><th>6</th><td>May-26</td><td class="num" style="background:rgb(223,233,219)">6.5%</td><td class="num bar"><i style="width:67%"></i><span>90%</span></td><td class="num">8</td><td class="num">6.4</td><td class="num"><b class="up">▲</b> 3.1</td><td></td></tr><tr><th>7</th><td>Jun-26</td><td class="num" style="background:rgb(219,236,220)">5.6%</td><td class="num bar"><i style="width:73%"></i><span>92%</span></td><td class="num">7</td><td class="num">5.8</td><td class="num"><b class="up">▲</b> 3.2</td><td></td></tr><tr><th>8</th><td>Jul-26</td><td class="num" style="background:rgb(216,239,221)">4.8%</td><td class="num bar"><i style="width:77%"></i><span>93%</span></td><td class="num">6</td><td class="num">5.1</td><td class="num"><b class="up">▲</b> 3.3</td><td></td></tr><tr><th>9</th><td>Aug-26</td><td class="num" style="background:rgb(214,241,222)">4.2%</td><td class="num bar"><i style="width:80%"></i><span>94%</span></td><td class="num">5</td><td class="num">4.6</td><td class="num sel"><b class="up">▲</b> 3.4</td><td></td></tr><tr><th>10</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>11</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>12</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>13</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>14</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>15</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+  <div class="xl-chart"><div class="xl-chart-h">Security incidents per month</div><div class="xs-bars"><i data-h="1.00"></i><i data-h="0.86"></i><i data-h="0.79"></i><i data-h="0.64"></i><i data-h="0.57"></i><i data-h="0.50"></i><i data-h="0.43"></i><i data-h="0.36"></i></div><div class="xs-lbl"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div></div>
+  <div class="xl-pivot"><div class="xl-chart-h">PivotTable · Incidents by severity</div>
+    <table><tr><td>Critical</td><td>4</td></tr><tr><td>High</td><td>17</td></tr><tr><td>Medium</td><td>31</td></tr><tr class="t"><td>Grand Total</td><td>72</td></tr></table></div>
+  </div>
+  <div class="xl-sheets"><span class="on">Dashboard</span><span>Data</span><span>Controls</span><span>Pivot</span><span class="plus">+</span><span class="sp"></span><span class="st">Average: 3.0&nbsp;&nbsp; Count: 8&nbsp;&nbsp; Sum: 24.2</span><span class="st">100%</span></div>
+</div>
+                  <div class="nt-stack"><div class="nt" id="nt-1"><span class="nt-ic" style="background:#1E8E5A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg></span><span class="nt-tx"><span class="nt-app">Spreadsheet<em>now</em></span><b>Data refreshed</b><span>1,284 rows updated from Controls</span></span></div><div class="nt" id="nt-2"><span class="nt-ic" style="background:#2F6FE0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/></svg></span><span class="nt-tx"><span class="nt-app">Automation<em>now</em></span><b>Flow ran successfully</b><span>12 requests routed for approval</span></span></div><div class="nt" id="nt-3"><span class="nt-ic" style="background:#6C5CE3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></span><span class="nt-tx"><span class="nt-app">Deploy<em>now</em></span><b>Deployment succeeded</b><span>approvals is live in production</span></span></div></div>
+                  <div class="os-dock"><span class="dk" id="dk-sheet" style="background:linear-gradient(160deg,#1E8E5A,#0f5e3a)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg><b></b></span><span class="dk" id="dk-code" style="background:linear-gradient(160deg,#7B6CF0,#3b2f9e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg><b></b></span><span class="dk" id="dk-flow" style="background:linear-gradient(160deg,#3d8bfd,#1f4fc0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.6 15.8 11M8.2 17.4l7.6-4.4"/></svg><b></b></span><span class="dk" id="dk-globe" style="background:linear-gradient(160deg,#5aa9ff,#2563c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg><b></b></span><span class="dk" id="dk-check" style="background:linear-gradient(160deg,#9b8cf5,#6C5CE3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></svg><b></b></span><span class="dk" id="dk-folder" style="background:linear-gradient(160deg,#86AEE8,#4a74c4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><b></b></span><span class="dk" id="dk-mail" style="background:linear-gradient(160deg,#7fb0ff,#3a6fd6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><b></b></span></div>
+                  <svg class="os-cursor" id="os-cursor" viewBox="0 0 24 24"><path d="M3 2l15 11-6.5 1 3.8 7.4-2.6 1.3-3.8-7.5L3 20z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
                 </div>
                 <div class="lt-glare"></div>
               </div>
@@ -2955,12 +3102,17 @@
   var nameEl = $('os-name'), sub = $('os-sub'), cursor = $('os-cursor');
   var hint = $('intro-hint'), skip = $('intro-skip');
   var typed = $('ed-typed'), edOut = $('ed-out');
-  var xs = $('w-xs'), xsX = xs.querySelector('.win-x');
-  var behind = [$('w-ed'), $('w-docs'), $('w-appr')];
+  var xs = $('w-xs'), xsClose = xs.querySelector('.tl .r');
+  var behind = [$('w-ed'), $('w-fl'), $('w-br'), $('w-ap')];
   var screenEl = intro.querySelector('.lt-screen');
   var stage = intro.querySelector('.intro-stage');
-  var chrome = [intro.querySelector('.os-bar'), intro.querySelector('.os-dock')];
+  var chrome = [intro.querySelector('.os-bar'), intro.querySelector('.os-dock'), intro.querySelector('.nt-stack')];
   var bars = Array.prototype.slice.call(xs.querySelectorAll('.xs-bars i'));
+  var flNodes = [1,2,3,4,5].map(function(i){ return $('fl-' + i); });
+  var notes = [['nt-1', 0.15, 0.27], ['nt-3', 0.42, 0.53], ['nt-2', 0.47, 0.53]].map(function(n){ return { el: $(n[0]), a: n[1], b: n[2] }; });
+  var appName = $('os-app'), apPill = $('ap-pill'), apStep = $('ap-step'), brCount = $('br-count');
+  var dkSheet = $('dk-sheet');
+  ['dk-code','dk-flow','dk-globe','dk-check'].forEach(function(id){ $(id).classList.add('run'); });
   var keys = {};
   Array.prototype.forEach.call(document.querySelectorAll('#lt-kb .kb-key'), function(k){ keys[k.getAttribute('data-code')] = k; });
 
@@ -2982,16 +3134,17 @@
   function lerp(a, b, t){ return a + (b - a) * t; }
 
   // Timeline (fraction of the intro's scroll length)
-  var T = { open:[0, 0.16], power:[0.09, 0.13], bars:[0.13, 0.22],
-            toX:[0.17, 0.26], click:0.28, close:[0.285, 0.32],
-            toCode:[0.31, 0.35], code:[0.35, 0.46], built:0.47,
-            minimize:[0.5, 0.56], name:[0.57, 0.71], sub:[0.71, 0.74],
-            zoom:[0.75, 0.97], fade:[0.93, 0.99] };
+  var T = { open:[0, 0.14], power:[0.08, 0.12], bars:[0.12, 0.2],
+            toX:[0.19, 0.26], click:0.28, close:[0.285, 0.31],
+            toCode:[0.31, 0.33], code:[0.33, 0.41], built:0.42,
+            flow:[0.34, 0.46], approve:0.44,
+            minimize:[0.53, 0.58], name:[0.59, 0.72], sub:[0.72, 0.75],
+            zoom:[0.76, 0.97], fade:[0.93, 0.99] };
 
   var path;
   function buildPath(){
-    var x1 = xs.offsetLeft + xs.offsetWidth - 23, y1 = xs.offsetTop + 17;
-    path = [[T.toX[0], 560, 430], [T.toX[1], x1, y1], [T.close[1], x1, y1], [T.toCode[1], 300, 395]];
+    var x1 = xs.offsetLeft + 17, y1 = xs.offsetTop + 17;
+    path = [[T.toX[0], 600, 430], [T.toX[1], x1, y1], [T.close[1], x1, y1], [T.toCode[1], 214, 254]];
   }
   function cursorAt(p){
     if (p <= path[0][0]) return path[0].slice(1);
@@ -3009,7 +3162,7 @@
     var chars = Array.from(text), t = seg(p, range[0], range[1]);
     var f = t * chars.length, n = t <= 0 ? 0 : Math.min(chars.length, Math.ceil(f));
     var down = (t > 0 && t < 1 && (f - (n - 1)) < 0.7) ? keysFor(chars[n - 1]) : [];
-    return { n: n, str: chars.slice(0, n).join(''), down: down, active: t > 0 && t < 1, lit: chars.slice(Math.max(0, n - 3), n) };
+    return { n: n, str: chars.slice(0, n).join(''), down: down, active: t > 0 && t < 1, lit: chars.slice(0, n) };
   }
 
   var vw, vh, S, Y0;
@@ -3059,14 +3212,33 @@
     xs.style.opacity = (1 - xc).toFixed(3);
     xs.style.transform = 'scale(' + (1 - 0.06 * xc).toFixed(3) + ')';
     xs.style.visibility = xc >= 1 ? 'hidden' : 'visible';
-    xsX.classList.toggle('is-hit', p >= T.click - 0.012 && p < T.close[1]);
+    xsClose.classList.toggle('is-hit', p >= T.click - 0.012 && p < T.close[1]);
+    dkSheet.classList.toggle('run', xc < 1);
+    appName.textContent = p < T.close[1] ? 'Spreadsheet' : p < T.minimize[0] ? 'Code' : 'Finder';
 
-    // windows behind minimise into the dock together
+    // automation flow runs step by step; approval moves on; registrations tick up
+    var fp = seg(p, T.flow[0], T.flow[1]);
+    flNodes.forEach(function(n, i){ n.classList.toggle('done', fp > (i + 1) / (flNodes.length + 0.5)); });
+    var ok = p >= T.approve;
+    apPill.textContent = ok ? 'Approved' : 'Pending';
+    apPill.className = 'pill ' + (ok ? 'p-ok' : 'p-wait');
+    apStep.classList.toggle('d', ok);
+    brCount.textContent = Math.round(lerp(259, 276, seg(p, T.flow[0], T.flow[1])));
+
+    // notifications slide in from the right
+    notes.forEach(function(n){
+      var v = seg(p, n.a, n.a + 0.015) * (1 - seg(p, n.b - 0.015, n.b));
+      n.el.style.display = (p < n.a || p > n.b) ? 'none' : 'flex';
+      n.el.style.opacity = v.toFixed(3);
+      n.el.style.transform = 'translateX(' + ((1 - v) * 110).toFixed(1) + '%)';
+    });
+
+    // windows minimise into the dock together
     var m = ease(seg(p, T.minimize[0], T.minimize[1]));
-    behind.forEach(function(w, i){
+    behind.forEach(function(w){
       var dx = (484 - (w.offsetLeft + w.offsetWidth / 2)) * m;
       var dy = (600 - (w.offsetTop + w.offsetHeight)) * m;
-      w.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + (1 - 0.85 * m).toFixed(3) + ')';
+      w.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + (1 - 0.88 * m).toFixed(3) + ')';
       w.style.opacity = (1 - seg(p, T.minimize[0] + 0.02, T.minimize[1])).toFixed(3);
       w.style.visibility = m >= 1 ? 'hidden' : 'visible';
     });
