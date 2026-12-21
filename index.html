@@ -2509,16 +2509,33 @@
   var countEl = document.getElementById('visit-count');
   if (!countEl) return;
 
-  // Shared counter (Tally API — Cloudflare Pages Functions + KV, CORS-enabled).
-  // Counts every page load, so repeat visits from the same person still count.
-  fetch('https://tally.yuki.sh/hits/jana-alseraihi/portfolio.json')
-    .then(function(response){ return response.json(); })
-    .then(function(data){
-      var value = data && data.visit;
-      if (typeof value === 'number') countEl.textContent = value.toLocaleString();
+  // Shared counter stored in Firebase Realtime Database.
+  // Counts once per browser session so refreshes don't inflate it.
+  var url = 'https://janaalseraihi-portfolio-default-rtdb.firebaseio.com/visits.json';
+  var counted = false;
+  try { counted = sessionStorage.getItem('visit-counted') === '1'; } catch(e){}
+
+  var req = counted
+    ? fetch(url, { cache: 'no-store' })
+    : fetch(url, { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) });
+
+  req
+    .then(function(response){ if (!response.ok) throw new Error(response.status); return response.json(); })
+    .then(function(value){
+      var total = Number(value);
+      if (!isFinite(total) || total < 0) throw new Error('bad count');
+      if (!counted) { try { sessionStorage.setItem('visit-counted', '1'); } catch(e){} }
+      var startT = null, dur = 1500;
+      function step(t){
+        if (startT === null) startT = t;
+        var p = Math.min((t - startT) / dur, 1);
+        countEl.textContent = Math.round(total * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
     })
     .catch(function(){
-      // Keep the counter subtle if the external counter service is unavailable.
+      // Keep the counter subtle if the counter service is unavailable.
       countEl.textContent = '—';
     });
 })();
