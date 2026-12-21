@@ -604,8 +604,6 @@
   }
 
   @media (max-width:700px){
-      .hero .visit-counter{top:14px;left:14px;padding:6px 9px;font-size:10px;}
-
     .skills-grid{grid-template-columns:1fr;}
     .skill-card:nth-child(odd){border-right:none;}
   }
@@ -976,65 +974,6 @@
     color:var(--text-dim) !important;
   }
 
-  .hero-visit-counter{
-    position:absolute;
-    right:32px;
-    bottom:78px;
-    z-index:2;
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-    padding:8px 11px;
-    border:1px solid rgba(134,174,232,0.16);
-    border-radius:9px;
-    background:rgba(11,16,48,0.48);
-    backdrop-filter:blur(8px);
-    color:var(--text-muted);
-    box-shadow:0 8px 24px rgba(0,0,0,0.18);
-  }
-  .hero-visit-icon{
-    display:flex;
-    align-items:center;
-    color:var(--blue-sky);
-  }
-  .hero-visit-copy{
-    display:flex;
-    align-items:baseline;
-    gap:7px;
-    font-family:var(--font-mono);
-    line-height:1;
-  }
-  .hero-visit-label{
-    font-size:10px;
-    color:var(--text-dim);
-    white-space:nowrap;
-  }
-  .hero-visit-copy strong{
-    font-size:13px;
-    font-weight:500;
-    color:var(--blue-sky-soft);
-    min-width:16px;
-    text-align:right;
-  }
-  html[dir="rtl"] .hero-visit-counter{
-    right:auto;
-    left:32px;
-  }
-  html[dir="rtl"] .hero-visit-copy{
-    direction:rtl;
-  }
-  @media (max-width:600px){
-    .hero-visit-counter{
-      right:20px;
-      bottom:24px;
-      padding:7px 9px;
-    }
-    html[dir="rtl"] .hero-visit-counter{
-      right:auto;
-      left:20px;
-    }
-    .hero-visit-label{display:none;}
-  }
   @media (max-width:860px){
     .cert-preview{display:none;}
   }
@@ -1356,54 +1295,6 @@
     .feedback-no.is-dodging{transition:none;}
   }
 
-/* Portfolio visits — fixed to upper-left of the front-page hero */
-.hero .visit-counter{
-  position:absolute !important;
-  top:22px !important;
-  left:22px !important;
-  right:auto !important;
-  bottom:auto !important;
-  z-index:20 !important;
-}
-@media (max-width:700px){
-  .hero .visit-counter{
-    top:14px !important;
-    left:14px !important;
-    right:auto !important;
-    bottom:auto !important;
-  }
-}
-
-
-  /* Smaller, cleaner front-page visit counter */
-  .hero .visit-counter{
-    position:absolute !important;
-    top:18px !important;
-    left:18px !important;
-    right:auto !important;
-    bottom:auto !important;
-    z-index:20 !important;
-    gap:6px;
-    padding:6px 9px;
-    border-radius:7px;
-    background:rgba(11,16,48,0.38);
-    border-color:rgba(134,174,232,0.13);
-    box-shadow:0 5px 16px rgba(0,0,0,0.14);
-  }
-  .hero .visit-counter .hero-visit-icon svg{
-    width:12px;
-    height:12px;
-  }
-  .hero .visit-counter .hero-visit-label{
-    font-size:9px;
-  }
-  .hero .visit-counter .hero-visit-copy{
-    gap:5px;
-  }
-  .hero .visit-counter .hero-visit-copy strong{
-    font-size:11px;
-    min-width:13px;
-  }
 </style>
 </head>
 <body>
@@ -1445,18 +1336,6 @@
     <p class="tagline" data-en="Computer Engineering student specializing in Networks & Security at Yanbu Industrial College, with interests spanning OT, IT, cybersecurity, networking, web development, AI, data analysis, and digital transformation." data-ar="طالبة هندسة حاسبات متخصصة في مسار الشبكات والأمن في كلية ينبع الصناعية، باهتمامات تمتد لتشمل التقنية التشغيلية (OT) وتقنية المعلومات (IT) والأمن السيبراني والشبكات وتطوير الويب والذكاء الاصطناعي وتحليل البيانات والتحول الرقمي.">
       Computer Engineering student specializing in Networks & Security at Yanbu Industrial College, with interests spanning OT, IT, cybersecurity, networking, web development, AI, data analysis, and digital transformation.
     </p>
-  </div>
-  <div class="hero-visit-counter" aria-label="Portfolio visit counter">
-    <span class="hero-visit-icon" aria-hidden="true">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-        <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
-        <circle cx="12" cy="12" r="2.5"/>
-      </svg>
-    </span>
-    <span class="hero-visit-copy">
-      <span class="hero-visit-label" data-en="Portfolio visits" data-ar="زيارات الموقع">Portfolio visits</span>
-      <strong id="visit-count">—</strong>
-    </span>
   </div>
   <div class="scroll-cue"><span class="line"></span><span data-en="scroll" data-ar="مرّر للأسفل">scroll</span></div>
 </header>
@@ -2501,43 +2380,6 @@
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
   });
-})();
-</script>
-
-<script>
-(function(){
-  var countEl = document.getElementById('visit-count');
-  if (!countEl) return;
-
-  // Shared counter stored in Firebase Realtime Database.
-  // Counts once per browser session so refreshes don't inflate it.
-  var url = 'https://janaalseraihi-portfolio-default-rtdb.firebaseio.com/visits.json';
-  var counted = false;
-  try { counted = sessionStorage.getItem('visit-counted') === '1'; } catch(e){}
-
-  var req = counted
-    ? fetch(url, { cache: 'no-store' })
-    : fetch(url, { method: 'PUT', body: JSON.stringify({ '.sv': { increment: 1 } }) });
-
-  req
-    .then(function(response){ if (!response.ok) throw new Error(response.status); return response.json(); })
-    .then(function(value){
-      var total = Number(value);
-      if (!isFinite(total) || total < 0) throw new Error('bad count');
-      if (!counted) { try { sessionStorage.setItem('visit-counted', '1'); } catch(e){} }
-      var startT = null, dur = 1500;
-      function step(t){
-        if (startT === null) startT = t;
-        var p = Math.min((t - startT) / dur, 1);
-        countEl.textContent = Math.round(total * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    })
-    .catch(function(){
-      // Keep the counter subtle if the counter service is unavailable.
-      countEl.textContent = '—';
-    });
 })();
 </script>
 
