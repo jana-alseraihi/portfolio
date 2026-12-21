@@ -1388,84 +1388,117 @@
   }
 
   /* ---------- INTRO: laptop scroll scene ---------- */
-  #intro{position:relative;height:560vh;}
+  #intro{position:relative;height:380vh;}
   .intro-sticky{position:sticky;top:0;height:100vh;overflow:hidden;direction:ltr;}
-  .intro-anchor{position:absolute;left:50%;top:0;width:0;height:0;will-change:transform;}
+  .intro-anchor{position:absolute;left:50%;top:0;width:0;height:0;}
   .intro-stage{position:absolute;left:0;top:0;width:0;height:0;perspective:2800px;perspective-origin:0 -300px;}
   .lt{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;}
   .lt-lid{position:absolute;left:-500px;top:-660px;width:1000px;height:660px;transform-origin:50% 100%;transform-style:preserve-3d;}
-  .lt-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px 26px 6px 6px;}
-  .lt-front{background:#0a0a0d;box-shadow:inset 0 0 0 2px #2a2c33, inset 0 0 0 3px #b9bcc4;}
-  .lt-back{transform:rotateY(180deg);background:linear-gradient(160deg,#e4e6ea 0%,#c9ccd2 45%,#b3b6bd 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.5);}
-  .lt-back::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0.55),rgba(255,255,255,0) 70%);}
-  .lt-notch{position:absolute;left:50%;top:14px;width:120px;height:18px;margin-left:-60px;background:#0a0a0d;border-radius:0 0 10px 10px;z-index:30;}
-  .lt-screen{position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:12px 12px 2px 2px;overflow:hidden;background:#000;}
+  .lt-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px 30px 8px 8px;}
+  /* screen side: aluminium rim, glass bezel */
+  .lt-front{background:linear-gradient(180deg,#e9ebef,#b9bdc5);padding:3px;}
+  .lt-glass{position:absolute;inset:3px;border-radius:27px 27px 6px 6px;background:#050507;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06);}
+  .lt-back{transform:rotateY(180deg);background:
+      radial-gradient(ellipse 70% 60% at 50% 40%,rgba(255,255,255,0.35),transparent 70%),
+      linear-gradient(165deg,#eceef2 0%,#d3d6dc 50%,#babec6 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,0.7), inset 0 -3px 0 rgba(0,0,0,0.08);}
+  .lt-notch{position:absolute;left:50%;top:15px;width:128px;height:20px;margin-left:-64px;background:#050507;border-radius:0 0 11px 11px;z-index:30;}
+  .lt-notch::after{content:"";position:absolute;left:50%;top:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a4a7a,#0b0f20 70%);}
+  .lt-screen{position:absolute;left:19px;top:19px;right:19px;bottom:19px;border-radius:12px 12px 3px 3px;overflow:hidden;background:#000;}
+  .lt-glare{position:absolute;inset:0;z-index:60;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0.07) 0%,rgba(255,255,255,0.02) 35%,transparent 36%);}
   .lt-on{position:absolute;inset:0;opacity:0;font-family:var(--font-body);color:#1d2340;}
+  /* base */
   .lt-deck{position:absolute;left:-500px;top:0;width:1000px;height:680px;transform-origin:50% 0;transform:rotateX(90deg);transform-style:preserve-3d;
-    background:linear-gradient(180deg,#d9dbe0 0%,#cfd2d8 100%);border-radius:4px 4px 28px 28px;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.6);}
-  .lt-lip{position:absolute;left:0;top:680px;width:1000px;height:16px;transform-origin:50% 0;transform:rotateX(-90deg);
-    background:linear-gradient(180deg,#b8bbc2,#8e9199);border-radius:0 0 14px 14px;}
-  .lt-hinge{position:absolute;left:150px;right:150px;top:0;height:12px;background:linear-gradient(180deg,#5a5d66,#9a9da5);border-radius:0 0 8px 8px;}
-  .lt-kb{position:absolute;left:62px;right:62px;top:40px;height:372px;padding:10px;border-radius:12px;background:#b9bcc3;display:flex;flex-direction:column;gap:7px;}
+    background:linear-gradient(180deg,#e2e4e8 0%,#d6d9de 60%,#cdd0d6 100%);border-radius:6px 6px 32px 32px;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,0.85), inset 0 -2px 0 2px rgba(0,0,0,0.05);}
+  .lt-shadow{position:absolute;left:-120px;right:-120px;top:-40px;bottom:-140px;transform:translateZ(-22px);border-radius:50%;
+    background:radial-gradient(ellipse 50% 46% at 50% 55%,rgba(0,0,0,0.55),rgba(0,0,0,0.25) 55%,transparent 75%);filter:blur(18px);}
+  .lt-lip{position:absolute;left:6px;right:6px;top:680px;height:18px;transform-origin:50% 0;transform:rotateX(-90deg);
+    background:linear-gradient(180deg,#f3f4f7 0%,#c2c5cc 30%,#9a9ea7 100%);border-radius:0 0 16px 16px;}
+  .lt-lip::after{content:"";position:absolute;left:50%;top:0;width:150px;height:7px;margin-left:-75px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#9ea2aa,#c8cbd1);}
+  .lt-hinge{position:absolute;left:140px;right:140px;top:0;height:14px;background:linear-gradient(180deg,#3d4047,#8f939b);border-radius:0 0 9px 9px;}
+  .lt-spk{position:absolute;top:44px;width:40px;height:368px;background-image:radial-gradient(circle,rgba(40,42,50,0.55) 1.1px,transparent 1.6px);background-size:7px 7px;}
+  .lt-spk.l{left:14px;}.lt-spk.r{right:14px;}
+  .lt-kb{position:absolute;left:66px;right:66px;top:40px;height:372px;padding:9px;border-radius:12px;background:linear-gradient(180deg,#a9adb5,#b6bac1);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,0.25);display:flex;flex-direction:column;gap:7px;}
   .kb-row{display:flex;gap:7px;flex:1;}
   .kb-row.fn{flex:0.6;}
-  .kb-key{flex:1;position:relative;border-radius:7px;background:#16171c;color:#c9cbd3;font:500 13px/1 var(--font-body);
-    box-shadow:0 2px 0 #050507;transition:background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease, color 0.12s ease;}
+  .kb-key{flex:1;position:relative;border-radius:7px;background:linear-gradient(180deg,#26272e,#141519);color:#dfe1e8;font:500 13px/1 var(--font-body);
+    box-shadow:0 1.5px 0 #000, inset 0 1px 0 rgba(255,255,255,0.07);transition:background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease, color 0.12s ease;}
   .kb-key .k-en{position:absolute;left:8px;top:8px;}
-  .kb-key .k-ar{position:absolute;right:8px;bottom:7px;font-family:var(--font-arabic);font-size:13px;color:#8c8fa0;}
-  .kb-key.is-down{background:#6C5CE3;color:#fff;box-shadow:0 0 22px 4px rgba(139,124,240,0.85), 0 0 0 1px #b7acff;transform:translateY(2px);}
+  .kb-key .k-ar{position:absolute;right:8px;bottom:7px;font-family:var(--font-arabic);font-size:13px;color:#9a9db0;}
+  .kb-key.is-down{background:linear-gradient(180deg,#8B7CF0,#6C5CE3);color:#fff;box-shadow:0 0 24px 5px rgba(139,124,240,0.8), 0 0 0 1px #c6bcff;transform:translateY(1.5px);}
   .kb-key.is-down .k-ar{color:#fff;}
-  .kb-key.is-lit{background:#2a2558;box-shadow:0 0 10px rgba(139,124,240,0.35);}
-  .lt-pad{position:absolute;left:300px;right:300px;top:432px;height:220px;border-radius:14px;background:linear-gradient(180deg,#d2d4da,#c6c9cf);box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);}
+  .kb-key.is-lit{background:linear-gradient(180deg,#3a3470,#29245a);box-shadow:0 0 10px rgba(139,124,240,0.35);}
+  .lt-pad{position:absolute;left:298px;right:298px;top:430px;height:224px;border-radius:16px;background:linear-gradient(180deg,#d9dbe0,#cdd0d6);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,0.07), inset 0 1px 2px rgba(0,0,0,0.06), 0 1px 0 rgba(255,255,255,0.8);}
 
-  /* desktop + windows */
+  /* desktop */
   .os-wall{position:absolute;inset:0;background:
       radial-gradient(ellipse 60% 55% at 20% 10%, rgba(108,92,227,0.45), transparent 60%),
       radial-gradient(ellipse 60% 60% at 85% 20%, rgba(47,79,168,0.5), transparent 60%),
       linear-gradient(180deg,#060812 0%,#0B0F28 55%,#10163A 100%);}
   .os-name{position:absolute;left:0;right:0;top:40%;transform:translateY(-50%);text-align:center;color:#F4F6FF;font:700 64px/1.1 var(--font-display);letter-spacing:-0.02em;}
   html[lang="ar"] .os-name{font-family:var(--font-arabic);direction:rtl;}
-  html[lang="ar"] .intro-hint{font-family:var(--font-arabic);}
   .os-caret{display:inline-block;width:4px;height:0.9em;margin-left:6px;vertical-align:-0.08em;background:#8B7CF0;animation:osBlink 1s steps(1) infinite;}
+  html[lang="ar"] .os-name .os-caret{margin-left:0;margin-right:6px;}
   @keyframes osBlink{50%{opacity:0;}}
-  .os-sub{position:absolute;left:0;right:0;top:calc(40% + 52px);text-align:center;font:400 15px/1 var(--font-mono);color:#B7CFF2;opacity:0;transition:opacity 0.4s ease;}
+  .os-sub{position:absolute;left:0;right:0;top:calc(40% + 52px);text-align:center;font:400 15px/1 var(--font-mono);color:#B7CFF2;opacity:0;}
   .os-bar{position:absolute;left:0;right:0;top:0;height:28px;display:flex;align-items:center;gap:18px;padding:0 18px;background:rgba(10,12,30,0.55);backdrop-filter:blur(10px);color:#dfe4ff;font:500 12px/1 var(--font-body);z-index:20;}
   .os-bar b{font-weight:700;}
   .os-bar .sp{flex:1;}
   .os-dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:10px;padding:8px 12px;border-radius:18px;background:rgba(255,255,255,0.14);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.18);z-index:20;}
   .os-dock i{width:38px;height:38px;border-radius:10px;display:block;}
-  .win{position:absolute;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.45),0 0 0 1px rgba(0,0,0,0.12);opacity:0;transform-origin:50% 60%;z-index:10;}
-  .win-title{height:34px;display:flex;align-items:center;gap:10px;padding:0 6px 0 14px;background:#f3f4f8;border-bottom:1px solid #e3e5ee;font:600 12px/1 var(--font-body);color:#2a3050;}
+  /* windows */
+  .win{position:absolute;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.45),0 0 0 1px rgba(0,0,0,0.12);transform-origin:50% 100%;}
+  .win-title{height:34px;display:flex;align-items:center;gap:10px;padding:0 6px 0 14px;background:#f3f4f8;border-bottom:1px solid #e3e5ee;font:600 12.5px/1 var(--font-body);color:#2a3050;}
   .win-title .dot{width:10px;height:10px;border-radius:3px;flex:none;}
   .win-title .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .win-x{width:34px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:#4a5072;font-size:16px;transition:background 0.1s ease,color 0.1s ease;}
   .win-x.is-hit{background:#e5484d;color:#fff;}
-  .win-body{position:absolute;left:0;right:0;top:34px;bottom:0;font-size:11px;}
+  .win-body{position:absolute;left:0;right:0;top:34px;bottom:0;font-size:12px;}
   .muted{color:#7a809c;}
-  .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-weight:600;font-size:10px;}
+  .pill{display:inline-block;padding:3px 8px;border-radius:999px;font-weight:600;font-size:10.5px;}
   .p-ok{background:#e3f6ec;color:#1d7a4a;}.p-wait{background:#fff3dc;color:#9a6400;}.p-rev{background:#ece9ff;color:#5443c9;}
   /* spreadsheet */
   .xs-ribbon{height:30px;display:flex;align-items:center;gap:16px;padding:0 14px;border-bottom:1px solid #e6e8f0;color:#4a5072;font-weight:500;}
   .xs-ribbon span:first-child{color:#5443c9;font-weight:700;border-bottom:2px solid #6C5CE3;padding-bottom:6px;margin-top:8px;}
-  .xs-fx{height:26px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #e6e8f0;font-family:var(--font-mono);font-size:10.5px;color:#4a5072;}
+  .xs-fx{height:26px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #e6e8f0;font-family:var(--font-mono);font-size:11px;color:#4a5072;}
   .xs-fx b{color:#5443c9;}
   .xs-main{position:absolute;left:0;right:0;top:56px;bottom:0;display:flex;}
   .xs-grid{flex:1.5;border-right:1px solid #e6e8f0;overflow:hidden;}
   .xs-grid table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;}
-  .xs-grid th,.xs-grid td{border:1px solid #edeff5;padding:5px 5px;text-align:left;white-space:nowrap;}
-  .xs-grid th{background:#f6f7fb;color:#7a809c;font-weight:600;font-size:10px;}
+  .xs-grid th,.xs-grid td{border:1px solid #edeff5;padding:6px 6px;text-align:left;white-space:nowrap;}
+  .xs-grid th{background:#f6f7fb;color:#7a809c;font-weight:600;font-size:10.5px;}
   .xs-grid td.h{background:#eef0ff;color:#2a3050;font-weight:700;}
   .xs-grid td.sel{outline:2px solid #6C5CE3;outline-offset:-2px;}
   .xs-dash{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fafbff;}
   .xs-kpis{display:flex;gap:8px;}
-  .xs-kpi{flex:1;background:#fff;border:1px solid #e6e8f0;border-radius:8px;padding:8px;}
-  .xs-kpi b{display:block;font:700 18px/1.2 var(--font-display);color:#2a3050;}
+  .xs-kpi{flex:1;background:#fff;border:1px solid #e6e8f0;border-radius:8px;padding:8px;font-size:10.5px;}
+  .xs-kpi b{display:block;font:700 18px/1.3 var(--font-display);color:#2a3050;}
   .xs-card{background:#fff;border:1px solid #e6e8f0;border-radius:8px;padding:10px;flex:1;display:flex;flex-direction:column;}
-  .xs-card h5{font-size:11px;color:#2a3050;margin:0 0 8px;}
+  .xs-card h5{font-size:12px;color:#2a3050;margin:0 0 8px;}
   .xs-bars{flex:1;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #e6e8f0;padding-bottom:2px;}
-  .xs-bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#8B7CF0,#5C86D6);transform-origin:bottom;}
-  .xs-lbl{display:flex;gap:8px;margin-top:4px;color:#7a809c;font-size:9px;}
+  .xs-bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#8B7CF0,#5C86D6);}
+  .xs-lbl{display:flex;gap:8px;margin-top:4px;color:#7a809c;font-size:9.5px;}
   .xs-lbl span{flex:1;text-align:center;}
+  /* code editor */
+  .ed{display:flex;height:100%;background:#0d1124;color:#c9d3f5;font:12.5px/1.7 var(--font-mono);}
+  .ed-side{width:150px;background:#0a0d1d;border-right:1px solid #1c2244;padding:10px 0;font-family:var(--font-body);font-size:11.5px;color:#8a93bf;}
+  .ed-side div{padding:3px 14px;white-space:nowrap;}
+  .ed-side div.on{background:#1b2150;color:#e6e9ff;}
+  .ed-side .h{font-size:10px;letter-spacing:0.08em;color:#5d6694;padding-bottom:6px;}
+  .ed-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+  .ed-tabs{display:flex;height:30px;background:#0a0d1d;border-bottom:1px solid #1c2244;font-family:var(--font-body);font-size:11.5px;}
+  .ed-tabs span{padding:8px 14px;color:#6f78a6;border-right:1px solid #1c2244;}
+  .ed-tabs span.on{background:#0d1124;color:#e6e9ff;box-shadow:inset 0 2px 0 #8B7CF0;}
+  .ed-code{flex:1;padding:8px 0;white-space:pre;overflow:hidden;}
+  .ed-code .ln{display:inline-block;width:38px;padding-right:12px;text-align:right;color:#3d4573;}
+  .ed-code .cur{background:rgba(139,124,240,0.10);display:block;}
+  .tk-k{color:#c792ea;}.tk-f{color:#82aaff;}.tk-s{color:#c3e88d;}.tk-c{color:#5d6694;font-style:italic;}.tk-n{color:#f78c6c;}.tk-p{color:#89ddff;}
+  .ed-caret{display:inline-block;width:2px;height:15px;vertical-align:-3px;background:#B7CFF2;animation:osBlink 1s steps(1) infinite;}
+  .ed-term{height:74px;border-top:1px solid #1c2244;background:#090c1b;padding:8px 14px;font-size:11.5px;color:#8a93bf;}
+  .ed-term .ok{color:#7ee2a8;}
   /* systems */
   .sy{display:flex;height:100%;}
   .sy-side{width:150px;background:#f6f7fb;border-right:1px solid #e6e8f0;padding:10px 8px;display:flex;flex-direction:column;gap:3px;}
@@ -1477,29 +1510,23 @@
   .sy-h b{font:700 14px/1.2 var(--font-display);color:#1d2340;}
   .sy-search{border:1px solid #e3e5ee;border-radius:7px;padding:6px 10px;color:#9aa0b8;}
   .sy-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px solid #f0f1f6;}
-  .sy-row .f{width:22px;height:26px;border-radius:3px;flex:none;position:relative;}
+  .sy-row .f{width:20px;height:24px;border-radius:3px;flex:none;}
   .sy-row .n{flex:1;font-weight:500;color:#2a3050;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .sy-ai{width:200px;border-left:1px solid #e6e8f0;background:linear-gradient(180deg,#f7f5ff,#fff);padding:12px;display:flex;flex-direction:column;gap:8px;}
+  .sy-ai{width:180px;border-left:1px solid #e6e8f0;background:linear-gradient(180deg,#f7f5ff,#fff);padding:12px;display:flex;flex-direction:column;gap:8px;}
   .sy-ai .q{align-self:flex-end;background:#6C5CE3;color:#fff;border-radius:10px 10px 2px 10px;padding:7px 9px;}
   .sy-ai .a{background:#fff;border:1px solid #e3e5ee;border-radius:10px 10px 10px 2px;padding:7px 9px;color:#2a3050;}
-  .sy-ai .in{margin-top:auto;border:1px solid #d9d4ff;border-radius:8px;padding:7px 9px;color:#9aa0b8;}
-  .sy-steps{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid #e6e8f0;border-radius:8px;}
-  .sy-steps span{flex:1;text-align:center;padding:5px 0;border-radius:6px;background:#f3f4f8;color:#7a809c;font-weight:600;font-size:10px;}
+  .sy-steps{display:flex;align-items:center;gap:6px;}
+  .sy-steps span{flex:1;text-align:center;padding:5px 0;border-radius:6px;background:#f3f4f8;color:#7a809c;font-weight:600;font-size:10.5px;}
   .sy-steps span.d{background:#6C5CE3;color:#fff;}
-  .sy-stats{display:flex;gap:8px;}
-  .sy-stat{flex:1;border:1px solid #e6e8f0;border-radius:8px;padding:8px 10px;}
-  .sy-stat b{display:block;font:700 20px/1.2 var(--font-display);color:#1d2340;}
-  .sy-vote{display:flex;align-items:center;gap:8px;}
-  .sy-vote .bar{flex:1;height:10px;border-radius:5px;background:#f0f1f6;overflow:hidden;}
-  .sy-vote .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8B7CF0,#5C86D6);}
-  .os-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:40;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));transform-origin:3px 2px;}
+  .os-cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:50;opacity:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));transform-origin:3px 2px;}
   /* overlay ui */
-  .intro-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:400 12px/1 var(--font-mono);color:var(--text-dim);transition:opacity 0.3s ease;}
+  .intro-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:400 12px/1 var(--font-mono);color:var(--text-dim);}
+  html[lang="ar"] .intro-hint{font-family:var(--font-arabic);}
   .intro-hint .line{width:1px;height:34px;background:linear-gradient(180deg,var(--blue-sky),transparent);animation:introHint 1.8s ease-in-out infinite;transform-origin:top;}
   @keyframes introHint{0%{transform:scaleY(0);}50%{transform:scaleY(1);}100%{transform:scaleY(0);transform-origin:bottom;}}
-  .intro-skip{position:absolute;right:22px;bottom:22px;padding:8px 14px;border-radius:999px;border:1px solid var(--card-border);background:rgba(11,16,48,0.6);color:var(--text-muted);font:500 12px/1 var(--font-mono);cursor:pointer;transition:border-color 0.2s ease,color 0.2s ease,opacity 0.3s ease;z-index:5;}
+  .intro-skip{position:absolute;right:22px;bottom:22px;padding:8px 14px;border-radius:999px;border:1px solid var(--card-border);background:rgba(11,16,48,0.6);color:var(--text-muted);font:500 12px/1 var(--font-mono);cursor:pointer;transition:border-color 0.2s ease,color 0.2s ease;z-index:5;}
   .intro-skip:hover{border-color:var(--blue-sky);color:var(--blue-sky);}
-  html[dir="rtl"] .intro-skip{right:auto;left:22px;}
+  html[dir="rtl"] .intro-skip{right:auto;left:22px;font-family:var(--font-arabic);}
   body.intro-active > nav,
   body.intro-active .side-resume,
   body.intro-active .sec-wheel{opacity:0;pointer-events:none;}
@@ -1560,7 +1587,9 @@
       <div class="intro-stage">
         <div class="lt" id="lt">
           <div class="lt-deck">
+            <div class="lt-shadow"></div>
             <div class="lt-hinge"></div>
+            <div class="lt-spk l"></div><div class="lt-spk r"></div>
             <div class="lt-kb" id="lt-kb">
 <div class="kb-row fn"><span class="kb-key" data-code="esc" style="flex:1.5"><span class="k-en">esc</span></span><span class="kb-key" data-code="f1"><span class="k-en">F1</span></span><span class="kb-key" data-code="f2"><span class="k-en">F2</span></span><span class="kb-key" data-code="f3"><span class="k-en">F3</span></span><span class="kb-key" data-code="f4"><span class="k-en">F4</span></span><span class="kb-key" data-code="f5"><span class="k-en">F5</span></span><span class="kb-key" data-code="f6"><span class="k-en">F6</span></span><span class="kb-key" data-code="f7"><span class="k-en">F7</span></span><span class="kb-key" data-code="f8"><span class="k-en">F8</span></span><span class="kb-key" data-code="f9"><span class="k-en">F9</span></span><span class="kb-key" data-code="f10"><span class="k-en">F10</span></span><span class="kb-key" data-code="f11"><span class="k-en">F11</span></span><span class="kb-key" data-code="f12"><span class="k-en">F12</span></span><span class="kb-key" data-code="pw"><span class="k-en"></span></span></div>
 <div class="kb-row"><span class="kb-key" data-code="`"><span class="k-en">`</span></span><span class="kb-key" data-code="1"><span class="k-en">1</span></span><span class="kb-key" data-code="2"><span class="k-en">2</span></span><span class="kb-key" data-code="3"><span class="k-en">3</span></span><span class="kb-key" data-code="4"><span class="k-en">4</span></span><span class="kb-key" data-code="5"><span class="k-en">5</span></span><span class="kb-key" data-code="6"><span class="k-en">6</span></span><span class="kb-key" data-code="7"><span class="k-en">7</span></span><span class="kb-key" data-code="8"><span class="k-en">8</span></span><span class="kb-key" data-code="9"><span class="k-en">9</span></span><span class="kb-key" data-code="0"><span class="k-en">0</span></span><span class="kb-key" data-code="-"><span class="k-en">-</span></span><span class="kb-key" data-code="="><span class="k-en">=</span></span><span class="kb-key" data-code="del" style="flex:1.6"><span class="k-en">delete</span></span></div>
@@ -1575,6 +1604,7 @@
           <div class="lt-lid" id="lt-lid">
             <div class="lt-face lt-back"></div>
             <div class="lt-face lt-front">
+              <div class="lt-glass"></div>
               <div class="lt-notch"></div>
               <div class="lt-screen">
                 <div class="lt-on" id="lt-on" aria-hidden="true">
@@ -1582,14 +1612,27 @@
                   <div class="os-bar"><b>Jana's Workspace</b><span>File</span><span>Edit</span><span>View</span><span class="sp"></span><span>Mon 9:41</span></div>
                   <div class="os-name"><span id="os-name"></span><span class="os-caret"></span></div>
                   <div class="os-sub" id="os-sub">OT · Cybersecurity · Digital Transformation</div>
-                  <div class="win" id="w-xs" style="left:36px;top:46px;width:896px;height:500px"><div class="win-title"><span class="dot" style="background:#6C5CE3"></span><span class="t">security_metrics_2026.xlsx — Cybersecurity Dashboard</span><span class="win-x">✕</span></div><div class="win-body"><div class="xs-ribbon"><span>Home</span><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span></div><div class="xs-fx"><b>G9</b><span>fx</span><span>=ROUND(AVERAGE(Controls!B2:B40),1)</span></div><div class="xs-main"><div class="xs-grid"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td class="h">Month</td><td class="h">Phishing %</td><td class="h">Patching</td><td class="h">Incidents</td><td class="h">MTTR (h)</td><td class="h">Maturity</td></tr><tr><th>2</th><td>Jan 2026</td><td>12.4%</td><td>81%</td><td>14</td><td>9.5</td><td>2.6</td></tr><tr><th>3</th><td>Feb 2026</td><td>10.9%</td><td>84%</td><td>12</td><td>8.7</td><td>2.7</td></tr><tr><th>4</th><td>Mar 2026</td><td>9.1%</td><td>86%</td><td>11</td><td>7.9</td><td>2.9</td></tr><tr><th>5</th><td>Apr 2026</td><td>7.8%</td><td>88%</td><td>9</td><td>7.1</td><td>3.0</td></tr><tr><th>6</th><td>May 2026</td><td>6.5%</td><td>90%</td><td>8</td><td>6.4</td><td>3.1</td></tr><tr><th>7</th><td>Jun 2026</td><td>5.6%</td><td>92%</td><td>7</td><td>5.8</td><td>3.2</td></tr><tr><th>8</th><td>Jul 2026</td><td>4.8%</td><td>93%</td><td>6</td><td>5.1</td><td>3.3</td></tr><tr><th>9</th><td>Aug 2026</td><td>4.2%</td><td>94%</td><td>5</td><td>4.6</td><td class=sel>3.4</td></tr><tr><th>10</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>11</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div><div class="xs-dash"><div class="xs-kpis"><div class="xs-kpi"><span class="muted">Maturity level</span><b>3.4 / 5</b></div><div class="xs-kpi"><span class="muted">Patch compliance</span><b>94%</b></div><div class="xs-kpi"><span class="muted">Phishing clicks</span><b>4.2%</b></div></div><div class="xs-card"><h5>Security incidents per month</h5><div class="xs-bars"><i data-h="1.00"></i><i data-h="0.86"></i><i data-h="0.79"></i><i data-h="0.64"></i><i data-h="0.57"></i><i data-h="0.50"></i><i data-h="0.43"></i><i data-h="0.36"></i></div><div class="xs-lbl"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div></div></div></div></div></div>
-                  <div class="win" id="w-1" style="left:60px;top:50px;width:640px;height:400px"><div class="win-title"><span class="dot" style="background:#5C86D6"></span><span class="t">Document Control System</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy"><div class="sy-side"><div class="on">All documents</div><div>Engineering drawings</div><div>Work permits</div><div>Inspection reports</div><div>Procedures</div><div>Archive</div></div><div class="sy-main"><div class="sy-h"><b>Inspection reports</b><span class="pill p-rev">1,284 files</span></div><div class="sy-search">Search by tag, unit or date…</div><div class="sy-row"><span class="f" style="background:#e5484d"></span><span class="n">Unit-3_Inspection_Report_Q3.pdf</span><span class="muted">2 MB</span></div><div class="sy-row"><span class="f" style="background:#1d7a4a"></span><span class="n">Asset_Register_2026.xlsx</span><span class="muted">640 KB</span></div><div class="sy-row"><span class="f" style="background:#5C86D6"></span><span class="n">Turnaround_Scope_Rev4.docx</span><span class="muted">1.1 MB</span></div><div class="sy-row"><span class="f" style="background:#e5484d"></span><span class="n">PID_Unit-3_Sheet-12.pdf</span><span class="muted">4 MB</span></div></div><div class="sy-ai"><b style="color:#5443c9">AI Assistant</b><div class="q">Find the latest inspection report for Unit 3</div><div class="a">Found it: <b>Unit-3_Inspection_Report_Q3.pdf</b>, approved 12 Nov.</div><div class="in">Ask about any document…</div></div></div></div></div>
-                  <div class="win" id="w-2" style="left:150px;top:90px;width:640px;height:400px"><div class="win-title"><span class="dot" style="background:#8B7CF0"></span><span class="t">Approval Workflows</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy"><div class="sy-side"><div class="on">My requests</div><div>To approve</div><div>Completed</div><div>Reports</div></div><div class="sy-main"><div class="sy-h"><b>Access request #A-1042</b><span class="pill p-wait">Pending</span></div><div class="sy-steps"><span class="d">Submitted</span><span class="d">Supervisor</span><span>Manager</span><span>IT</span><span>Done</span></div><div class="sy-row"><span class="n">Software installation request</span><span class="pill p-ok">Approved</span></div><div class="sy-row"><span class="n">Remote access to OT network</span><span class="pill p-rev">In review</span></div><div class="sy-row"><span class="n">New user account: contractor</span><span class="pill p-wait">Pending</span></div><div class="sy-row"><span class="n">Equipment purchase form</span><span class="pill p-ok">Approved</span></div></div></div></div></div>
-                  <div class="win" id="w-3" style="left:240px;top:130px;width:640px;height:400px"><div class="win-title"><span class="dot" style="background:#86AEE8"></span><span class="t">Event Registration</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy"><div class="sy-main"><div class="sy-h"><b>Annual Tech Day · Check-in</b><span class="pill p-ok">Live</span></div><div class="sy-stats"><div class="sy-stat"><span class="muted">Participants</span><b>276</b></div><div class="sy-stat"><span class="muted">Checked in</span><b>241</b></div><div class="sy-stat"><span class="muted">Sessions</span><b>12</b></div></div><div class="sy-row"><span class="n">Reem A. · Workshop: Network Security</span><span class="pill p-ok">Checked in</span></div><div class="sy-row"><span class="n">Noura S. · Talk: AI in Industry</span><span class="pill p-ok">Checked in</span></div><div class="sy-row"><span class="n">Lama K. · Workshop: Power BI</span><span class="pill p-wait">Registered</span></div></div></div></div></div>
-                  <div class="win" id="w-4" style="left:300px;top:170px;width:640px;height:400px"><div class="win-title"><span class="dot" style="background:#5C86D6"></span><span class="t">Voting &amp; Attendance</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy"><div class="sy-main"><div class="sy-h"><b>Club monthly meeting</b><span class="pill p-rev">20+ members</span></div><div class="sy-stats"><div class="sy-stat"><span class="muted">Attendance</span><b>92%</b></div><div class="sy-stat"><span class="muted">Votes cast</span><b>21</b></div></div><b style="color:#1d2340">Next event topic</b><div class="sy-vote"><span style="width:120px">Cybersecurity</span><div class="bar"><i style="width:62%"></i></div><span>62%</span></div><div class="sy-vote"><span style="width:120px">Data analysis</span><div class="bar"><i style="width:24%"></i></div><span>24%</span></div><div class="sy-vote"><span style="width:120px">Web development</span><div class="bar"><i style="width:14%"></i></div><span>14%</span></div></div></div></div></div>
+                  <div class="win" id="w-appr" style="left:520px;top:300px;width:420px;height:230px;z-index:25"><div class="win-title"><span class="dot" style="background:#86AEE8"></span><span class="t">Approval Workflows</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy-main"><div class="sy-h"><b>Request #A-1042</b><span class="pill p-wait">Pending</span></div><div class="sy-steps"><span class="d">Submitted</span><span class="d">Supervisor</span><span>Manager</span><span>Done</span></div><div class="sy-row"><span class="n">Software installation</span><span class="pill p-ok">Approved</span></div><div class="sy-row"><span class="n">Remote access to OT network</span><span class="pill p-rev">In review</span></div></div></div></div>
+                  <div class="win" id="w-docs" style="left:470px;top:78px;width:470px;height:330px;z-index:20"><div class="win-title"><span class="dot" style="background:#5C86D6"></span><span class="t">Records & Document System</span><span class="win-x">✕</span></div><div class="win-body"><div class="sy"><div class="sy-main"><div class="sy-h"><b>Inspection reports</b><span class="pill p-rev">1,284 files</span></div><div class="sy-search">Search by tag, unit or date…</div><div class="sy-row"><span class="f" style="background:#e5484d"></span><span class="n">Unit-3_Inspection_Q3.pdf</span></div><div class="sy-row"><span class="f" style="background:#1d7a4a"></span><span class="n">Asset_Register_2026.xlsx</span></div><div class="sy-row"><span class="f" style="background:#5C86D6"></span><span class="n">Turnaround_Scope_Rev4.docx</span></div></div><div class="sy-ai"><b style="color:#5443c9">AI Assistant</b><div class="q">Latest Unit 3 report?</div><div class="a">Unit-3_Inspection_Q3.pdf, approved 12 Nov.</div></div></div></div></div>
+                  <div class="win" id="w-ed" style="left:26px;top:42px;width:640px;height:480px;z-index:30"><div class="win-title"><span class="dot" style="background:#8B7CF0"></span><span class="t">approvals — Code</span><span class="win-x">✕</span></div><div class="win-body"><div class="ed"><div class="ed-side"><div class="h">EXPLORER</div><div>▾ approvals</div><div class="on">&nbsp;&nbsp;workflow.js</div><div>&nbsp;&nbsp;notify.js</div><div>&nbsp;&nbsp;db.js</div><div>▸ event-app</div><div>▸ voting-site</div><div>▸ records-system</div></div><div class="ed-main"><div class="ed-tabs"><span class="on">workflow.js</span><span>notify.js</span></div><div class="ed-code"><span class="ln">1</span><span class="tk-c">// Approval workflow: replaces paper forms and email chains</span>
+<span class="ln">2</span><span class="tk-k">const</span> steps = [<span class="tk-s">'Submitted'</span>, <span class="tk-s">'Supervisor'</span>, <span class="tk-s">'Manager'</span>, <span class="tk-s">'Done'</span>];
+<span class="ln">3</span><span class="tk-k">export async function</span> <span class="tk-f">submitRequest</span>(form) {
+<span class="ln">4</span>  <span class="tk-k">const</span> request = <span class="tk-k">await</span> db.requests.<span class="tk-f">add</span>({
+<span class="ln">5</span>    ...form, status: <span class="tk-s">'Pending'</span>, step: <span class="tk-n">0</span>
+<span class="ln">6</span>  });
+<span class="ln">7</span>  <span class="tk-k">await</span> <span class="tk-f">notify</span>(request.approver, <span class="tk-s">`New request #${request.id}`</span>);
+<span class="ln">8</span>  <span class="tk-k">return</span> request;
+<span class="ln">9</span>}
+<span class="ln">10</span><span class="tk-k">export function</span> <span class="tk-f">approve</span>(request) {
+<span class="ln">11</span>  request.step = Math.<span class="tk-f">min</span>(request.step + <span class="tk-n">1</span>, steps.length - <span class="tk-n">1</span>);
+<span class="ln">12</span>  <span class="tk-k">return</span> steps[request.step];
+<span class="ln">13</span>}
+<span class="cur"><span class="ln">14</span><span id="ed-typed"></span><span class="ed-caret"></span></span></div><div class="ed-term">$ npm run deploy<br><span id="ed-out" style="opacity:0"><span class="ok">✓</span> Build passed · approvals deployed to production</span></div></div></div></div></div>
+                  <div class="win" id="w-xs" style="left:70px;top:52px;width:830px;height:470px;z-index:40"><div class="win-title"><span class="dot" style="background:#6C5CE3"></span><span class="t">security_metrics_2026.xlsx — Cybersecurity Dashboard</span><span class="win-x">✕</span></div><div class="win-body"><div class="xs-ribbon"><span>Home</span><span>Insert</span><span>Formulas</span><span>Data</span><span>Review</span><span>View</span></div><div class="xs-fx"><b>F9</b><span>fx</span><span>=ROUND(AVERAGE(Controls!B2:B40),1)</span></div><div class="xs-main"><div class="xs-grid"><table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr><tr><th>1</th><td class="h">Month</td><td class="h">Phishing %</td><td class="h">Patching</td><td class="h">Incidents</td><td class="h">MTTR (h)</td><td class="h">Maturity</td></tr><tr><th>2</th><td>Jan 2026</td><td>12.4%</td><td>81%</td><td>14</td><td>9.5</td><td>2.6</td></tr><tr><th>3</th><td>Feb 2026</td><td>10.9%</td><td>84%</td><td>12</td><td>8.7</td><td>2.7</td></tr><tr><th>4</th><td>Mar 2026</td><td>9.1%</td><td>86%</td><td>11</td><td>7.9</td><td>2.9</td></tr><tr><th>5</th><td>Apr 2026</td><td>7.8%</td><td>88%</td><td>9</td><td>7.1</td><td>3.0</td></tr><tr><th>6</th><td>May 2026</td><td>6.5%</td><td>90%</td><td>8</td><td>6.4</td><td>3.1</td></tr><tr><th>7</th><td>Jun 2026</td><td>5.6%</td><td>92%</td><td>7</td><td>5.8</td><td>3.2</td></tr><tr><th>8</th><td>Jul 2026</td><td>4.8%</td><td>93%</td><td>6</td><td>5.1</td><td>3.3</td></tr><tr><th>9</th><td>Aug 2026</td><td>4.2%</td><td>94%</td><td>5</td><td>4.6</td><td class=sel>3.4</td></tr><tr><th>10</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th>11</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></table></div><div class="xs-dash"><div class="xs-kpis"><div class="xs-kpi"><span class="muted">Maturity</span><b>3.4 / 5</b></div><div class="xs-kpi"><span class="muted">Patching</span><b>94%</b></div><div class="xs-kpi"><span class="muted">Phishing</span><b>4.2%</b></div></div><div class="xs-card"><h5>Security incidents per month</h5><div class="xs-bars"><i data-h="1.00"></i><i data-h="0.86"></i><i data-h="0.79"></i><i data-h="0.64"></i><i data-h="0.57"></i><i data-h="0.50"></i><i data-h="0.43"></i><i data-h="0.36"></i></div><div class="xs-lbl"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div></div></div></div></div></div>
                   <div class="os-dock"><i style="background:linear-gradient(135deg,#86AEE8,#2F4FA8)"></i><i style="background:linear-gradient(135deg,#8B7CF0,#6C5CE3)"></i><i style="background:linear-gradient(135deg,#B7CFF2,#5C86D6)"></i><i style="background:linear-gradient(135deg,#6C5CE3,#10163A)"></i><i style="background:linear-gradient(135deg,#e4e6ea,#9fa4b4)"></i></div>
                   <svg class="os-cursor" id="os-cursor" viewBox="0 0 24 24"><path d="M3 2l15 11-6.5 1 3.8 7.4-2.6 1.3-3.8-7.5L3 20z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
                 </div>
+                <div class="lt-glare"></div>
               </div>
             </div>
           </div>
@@ -2907,68 +2950,66 @@
 (function(){
   var intro = document.getElementById('intro');
   if (!intro) return;
-  var anchor = document.getElementById('intro-anchor');
-  var lt = document.getElementById('lt');
-  var lid = document.getElementById('lt-lid');
-  var on = document.getElementById('lt-on');
-  var nameEl = document.getElementById('os-name');
-  var sub = document.getElementById('os-sub');
-  var cursor = document.getElementById('os-cursor');
-  var hint = document.getElementById('intro-hint');
+  var $ = function(id){ return document.getElementById(id); };
+  var anchor = $('intro-anchor'), lt = $('lt'), lid = $('lt-lid'), on = $('lt-on');
+  var nameEl = $('os-name'), sub = $('os-sub'), cursor = $('os-cursor');
+  var hint = $('intro-hint'), skip = $('intro-skip');
+  var typed = $('ed-typed'), edOut = $('ed-out');
+  var xs = $('w-xs'), xsX = xs.querySelector('.win-x');
+  var behind = [$('w-ed'), $('w-docs'), $('w-appr')];
   var screenEl = intro.querySelector('.lt-screen');
   var stage = intro.querySelector('.intro-stage');
   var chrome = [intro.querySelector('.os-bar'), intro.querySelector('.os-dock')];
-  var skip = document.getElementById('intro-skip');
-  var xs = document.getElementById('w-xs');
-  var wins = ['w-1','w-2','w-3','w-4'].map(function(id){ return document.getElementById(id); });
   var bars = Array.prototype.slice.call(xs.querySelectorAll('.xs-bars i'));
   var keys = {};
   Array.prototype.forEach.call(document.querySelectorAll('#lt-kb .kb-key'), function(k){ keys[k.getAttribute('data-code')] = k; });
 
-  var LID_H = 660, SCREEN_W = 968, SCREEN_H = 628;
-  var SEQ = {
-    en: { text: 'Jana Alseraihi', keys: [['shift','j'],['a'],['n'],['a'],['space'],['shift','a'],['l'],['s'],['e'],['r'],['a'],['i'],['h'],['i']] },
-    ar: { text: 'جنى السريحي', keys: [['['],['k'],['n'],['space'],['h'],['g'],['s'],['v'],['d'],['p'],['d']] }
-  };
+  var CODE = "await deploy('approvals');";
+  var NAME = { en: 'Jana Alseraihi', ar: 'جنى السريحي' };
+  var AR_KEYS = { 'ج':'[', 'ن':'k', 'ى':'n', 'ا':'h', 'ل':'g', 'س':'s', 'ر':'v', 'ي':'d', 'ح':'p', ' ':'space' };
+  function keysFor(ch){
+    if (AR_KEYS[ch]) return [AR_KEYS[ch]];
+    if (ch === ' ') return ['space'];
+    if (ch === '(') return ['shift', '9'];
+    if (ch === ')') return ['shift', '0'];
+    if (/[A-Z]/.test(ch)) return ['shift', ch.toLowerCase()];
+    return [ch];
+  }
 
   function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
   function seg(p, a, b){ return clamp((p - a) / (b - a)); }
   function ease(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
   function lerp(a, b, t){ return a + (b - a) * t; }
 
-  // Window close buttons, in screen coordinates
-  function xOf(el){ return { x: el.offsetLeft + el.offsetWidth - 23, y: el.offsetTop + 17 }; }
-  var path; // cursor keyframes [p, x, y]
+  // Timeline (fraction of the intro's scroll length)
+  var T = { open:[0, 0.16], power:[0.09, 0.13], bars:[0.13, 0.22],
+            toX:[0.17, 0.26], click:0.28, close:[0.285, 0.32],
+            toCode:[0.31, 0.35], code:[0.35, 0.46], built:0.47,
+            minimize:[0.5, 0.56], name:[0.57, 0.71], sub:[0.71, 0.74],
+            zoom:[0.75, 0.97], fade:[0.93, 0.99] };
+
+  var path;
   function buildPath(){
-    var xX = xOf(xs), w = wins.map(xOf);
-    path = [[0.26, 520, 420], [0.34, xX.x, xX.y], [0.40, xX.x, xX.y],
-            [0.62, 620, 360], [0.645, w[3].x, w[3].y], [0.665, w[2].x, w[2].y],
-            [0.685, w[1].x, w[1].y], [0.705, w[0].x, w[0].y], [0.73, 700, 470]];
+    var x1 = xs.offsetLeft + xs.offsetWidth - 23, y1 = xs.offsetTop + 17;
+    path = [[T.toX[0], 560, 430], [T.toX[1], x1, y1], [T.close[1], x1, y1], [T.toCode[1], 300, 395]];
   }
   function cursorAt(p){
-    if (p <= path[0][0]) return { x: path[0][1], y: path[0][2] };
+    if (p <= path[0][0]) return path[0].slice(1);
     for (var i = 1; i < path.length; i++){
       if (p <= path[i][0]){
         var a = path[i-1], b = path[i], t = ease(seg(p, a[0], b[0]));
-        return { x: lerp(a[1], b[1], t), y: lerp(a[2], b[2], t) };
+        return [lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
       }
     }
-    var l = path[path.length - 1];
-    return { x: l[1], y: l[2] };
+    return path[path.length - 1].slice(1);
   }
-  // close moments: spreadsheet at 0.36, windows 4..1 at 0.655, 0.675, 0.695, 0.715
-  var CLOSE = { xs: 0.36, w: [0.715, 0.695, 0.675, 0.655] };
-  var OPEN = [0.42, 0.47, 0.52, 0.57];
 
-  function winState(el, p, openA, closeA){
-    var tin = ease(seg(p, openA, openA + 0.035));
-    var tout = ease(seg(p, closeA + 0.004, closeA + 0.02));
-    var v = tin * (1 - tout);
-    el.style.opacity = v.toFixed(3);
-    el.style.transform = 'scale(' + (0.92 + 0.08 * v).toFixed(3) + ')';
-    el.style.visibility = v <= 0.001 ? 'hidden' : 'visible';
-    var x = el.querySelector('.win-x');
-    x.classList.toggle('is-hit', p >= closeA - 0.012 && p < closeA + 0.01);
+  // Returns how many characters are typed and which keys are held at progress p
+  function typing(text, p, range){
+    var chars = Array.from(text), t = seg(p, range[0], range[1]);
+    var f = t * chars.length, n = t <= 0 ? 0 : Math.min(chars.length, Math.ceil(f));
+    var down = (t > 0 && t < 1 && (f - (n - 1)) < 0.7) ? keysFor(chars[n - 1]) : [];
+    return { n: n, str: chars.slice(0, n).join(''), down: down, active: t > 0 && t < 1, lit: chars.slice(Math.max(0, n - 3), n) };
   }
 
   var vw, vh, S, Y0;
@@ -2979,92 +3020,90 @@
     buildPath();
   }
 
-  var lastKeys = [];
+  var lastDown = [];
   function render(){
     var r = intro.getBoundingClientRect();
     var total = intro.offsetHeight - vh;
     var p = clamp(-r.top / total);
 
     document.body.classList.toggle('intro-active', r.bottom > vh * 0.35 && p < 0.985);
-    hint.style.opacity = (1 - seg(p, 0.01, 0.05)).toFixed(2);
-    skip.style.opacity = (1 - seg(p, 0.9, 0.97)).toFixed(2);
-    skip.style.pointerEvents = p > 0.95 ? 'none' : '';
+    hint.style.opacity = (1 - seg(p, 0.01, 0.06)).toFixed(2);
+    skip.style.opacity = (1 - seg(p, 0.88, 0.95)).toFixed(2);
+    skip.style.pointerEvents = p > 0.93 ? 'none' : '';
 
-    // lid
-    var open = ease(seg(p, 0.0, 0.13));
-    var lidA = lerp(-88, 16, open);
-    // zoom into the screen
-    var z = ease(seg(p, 0.86, 0.985));
-    var tilt = lerp(-30, -16, z);
-    lid.style.transform = 'rotateX(' + lidA.toFixed(2) + 'deg)';
-    lt.style.transform = 'rotateX(' + tilt.toFixed(2) + 'deg)';
-    var yStart = lerp(-260 * S, 0, open);
-    var A = Y0 + yStart;
+    // lid + camera
+    var open = ease(seg(p, T.open[0], T.open[1]));
+    var z = ease(seg(p, T.zoom[0], T.zoom[1]));
+    lid.style.transform = 'rotateX(' + lerp(-88, 16, open).toFixed(2) + 'deg)';
+    lt.style.transform = 'rotateX(' + lerp(-30, -16, z).toFixed(2) + 'deg)';
+    var A = Y0 + lerp(-260 * S, 0, open);
     var S0 = S * lerp(0.82, 1, open);
     anchor.style.transform = 'translate3d(0,' + A.toFixed(1) + 'px,0) scale(' + S0.toFixed(4) + ')';
     if (z > 0){
-      // measure the projected screen, then scale around the hinge so it fills the viewport
       var sr = screenEl.getBoundingClientRect();
       var Zs = Math.max(vw / sr.width, vh / sr.height) * 1.06;
       var cy0 = sr.top + sr.height / 2;
-      var Zt = lerp(1, Zs, z);
       var ty = z * (vh / 2 - (A + (cy0 - A) * Zs));
-      anchor.style.transform = 'translate3d(0,' + (A + ty).toFixed(1) + 'px,0) scale(' + (S * Zt).toFixed(4) + ')';
+      anchor.style.transform = 'translate3d(0,' + (A + ty).toFixed(1) + 'px,0) scale(' + (S * lerp(1, Zs, z)).toFixed(4) + ')';
     }
-    stage.style.opacity = (1 - seg(p, 0.95, 0.995)).toFixed(3);
-    chrome.forEach(function(el){ el.style.opacity = (1 - seg(p, 0.86, 0.92)).toFixed(2); });
+    stage.style.opacity = (1 - seg(p, T.fade[0], T.fade[1])).toFixed(3);
+    on.style.opacity = seg(p, T.power[0], T.power[1]).toFixed(3);
+    chrome.forEach(function(el){ el.style.opacity = (1 - seg(p, 0.76, 0.82)).toFixed(2); });
 
-    // screen power
-    on.style.opacity = seg(p, 0.09, 0.13).toFixed(3);
-
-    // spreadsheet
-    winState(xs, p, 0.10, CLOSE.xs);
-    var g = ease(seg(p, 0.14, 0.24));
+    // spreadsheet: bars grow, then the X is clicked and it closes
+    var g = ease(seg(p, T.bars[0], T.bars[1]));
     bars.forEach(function(b, i){
-      var t = clamp(g * 1.4 - i * 0.05);
-      b.style.height = (parseFloat(b.getAttribute('data-h')) * 100 * t).toFixed(1) + '%';
+      b.style.height = (parseFloat(b.getAttribute('data-h')) * 100 * clamp(g * 1.4 - i * 0.05)).toFixed(1) + '%';
     });
-    // systems
-    wins.forEach(function(w, i){ winState(w, p, OPEN[i], CLOSE.w[i]); });
+    var xc = ease(seg(p, T.close[0], T.close[1]));
+    xs.style.opacity = (1 - xc).toFixed(3);
+    xs.style.transform = 'scale(' + (1 - 0.06 * xc).toFixed(3) + ')';
+    xs.style.visibility = xc >= 1 ? 'hidden' : 'visible';
+    xsX.classList.toggle('is-hit', p >= T.click - 0.012 && p < T.close[1]);
+
+    // windows behind minimise into the dock together
+    var m = ease(seg(p, T.minimize[0], T.minimize[1]));
+    behind.forEach(function(w, i){
+      var dx = (484 - (w.offsetLeft + w.offsetWidth / 2)) * m;
+      var dy = (600 - (w.offsetTop + w.offsetHeight)) * m;
+      w.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + (1 - 0.85 * m).toFixed(3) + ')';
+      w.style.opacity = (1 - seg(p, T.minimize[0] + 0.02, T.minimize[1])).toFixed(3);
+      w.style.visibility = m >= 1 ? 'hidden' : 'visible';
+    });
 
     // cursor
-    var cv = seg(p, 0.25, 0.28) * (1 - seg(p, 0.72, 0.74));
     var c = cursorAt(p);
-    var down = (Math.abs(p - CLOSE.xs) < 0.006) || CLOSE.w.some(function(t){ return Math.abs(p - t) < 0.005; });
-    cursor.style.opacity = cv.toFixed(2);
-    cursor.style.transform = 'translate(' + (c.x - 3).toFixed(1) + 'px,' + (c.y - 2).toFixed(1) + 'px) scale(' + (down ? 0.82 : 1) + ')';
+    var down = Math.abs(p - T.click) < 0.006;
+    cursor.style.opacity = (seg(p, T.toX[0], T.toX[0] + 0.02) * (1 - seg(p, T.toCode[1] - 0.01, T.toCode[1] + 0.005))).toFixed(2);
+    cursor.style.transform = 'translate(' + (c[0] - 3).toFixed(1) + 'px,' + (c[1] - 2).toFixed(1) + 'px) scale(' + (down ? 0.82 : 1) + ')';
 
-    // typing
+    // typing: a line of code, then the name
+    var code = typing(CODE, p, T.code);
+    typed.textContent = code.str;
+    edOut.style.opacity = seg(p, T.built, T.built + 0.015).toFixed(2);
     var lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
-    var seq = SEQ[lang];
-    var tp = seg(p, 0.74, 0.85);
-    var n = Math.min(seq.keys.length, Math.floor(tp * seq.keys.length + (tp > 0 ? 0.999 : 0)));
-    var chars = Array.from(seq.text);
-    nameEl.textContent = chars.slice(0, n).join('');
-    sub.style.opacity = seg(p, 0.85, 0.88).toFixed(2);
-    var downKeys = [];
-    if (tp > 0 && tp < 1){
-      var frac = tp * seq.keys.length - (n - 1);
-      if (frac < 0.75) downKeys = seq.keys[n - 1] || [];
-    }
+    var name = typing(NAME[lang], p, T.name);
+    nameEl.textContent = name.str;
+    sub.style.opacity = seg(p, T.sub[0], T.sub[1]).toFixed(2);
+
+    var cur = code.active ? code : name.active ? name : null;
+    var held = cur ? cur.down : [];
     var lit = {};
-    seq.keys.slice(0, n).forEach(function(ks){ ks.forEach(function(k){ lit[k] = true; }); });
-    if (tp >= 1 || tp <= 0) lit = {};
-    lastKeys.forEach(function(k){ if (keys[k]) keys[k].classList.remove('is-down'); });
-    Object.keys(keys).forEach(function(k){ keys[k].classList.toggle('is-lit', !!lit[k] && downKeys.indexOf(k) < 0 && p < 0.86); });
-    downKeys.forEach(function(k){ if (keys[k]) keys[k].classList.add('is-down'); });
-    lastKeys = downKeys;
+    if (cur) cur.lit.forEach(function(ch){ keysFor(ch).forEach(function(k){ lit[k] = true; }); });
+    lastDown.forEach(function(k){ if (keys[k]) keys[k].classList.remove('is-down'); });
+    for (var k in keys) keys[k].classList.toggle('is-lit', !!lit[k] && held.indexOf(k) < 0);
+    held.forEach(function(k){ if (keys[k]) keys[k].classList.add('is-down'); });
+    lastDown = held;
   }
 
   var ticking = false;
-  function onScroll(){
+  window.addEventListener('scroll', function(){
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(function(){ ticking = false; render(); });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  }, { passive: true });
   window.addEventListener('resize', function(){ measure(); render(); });
-  var toggle = document.getElementById('lang-toggle');
+  var toggle = $('lang-toggle');
   if (toggle) toggle.addEventListener('click', function(){ setTimeout(render, 0); });
   skip.addEventListener('click', function(){
     var hero = document.querySelector('.hero');
