@@ -1838,9 +1838,11 @@
     .st-inline .sv{max-width:none;}
     .st-ch{margin-bottom:56px;}
   }
-  .hm-role{display:inline-block;transition:opacity 0.35s ease,transform 0.35s ease;}
-  .hm-role.out{opacity:0;transform:translateY(-6px);}
   html[lang="ar"] .hm-pill{font-family:var(--font-arabic);font-size:13.5px;}
+  .hm-roles{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px;}
+  .hm-roles span{padding:6px 11px;border-radius:999px;border:1px solid rgba(139,124,240,0.35);background:rgba(108,92,227,0.12);font:500 12px/1.2 var(--font-body);color:var(--blue-sky-soft);}
+  html[lang="ar"] .hm-roles span{font-family:var(--font-arabic);}
+  @media (max-width:900px){.hm-roles{justify-content:center;}}
 </style>
 </head>
 <body>
@@ -2016,7 +2018,7 @@
     <canvas id="network-canvas" aria-hidden="true"></canvas>
     <div class="hm-icons" aria-hidden="true"><span class="hm-ico" data-fx="0.16" data-fy="0.24" style="background:linear-gradient(150deg,#8B7CF0,#5443c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="hm-ico" data-fx="0.82" data-fy="0.2" style="background:linear-gradient(150deg,#86AEE8,#2F4FA8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg></span><span class="hm-ico" data-fx="0.1" data-fy="0.56" style="background:linear-gradient(150deg,#7B6CF0,#3b2f9e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></span><span class="hm-ico" data-fx="0.9" data-fy="0.52" style="background:linear-gradient(150deg,#5C86D6,#2a4aa0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.6 15.8 11M8.2 17.4l7.6-4.4"/></svg></span><span class="hm-ico" data-fx="0.24" data-fy="0.78" style="background:linear-gradient(150deg,#4fbf8a,#1E7145)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg></span><span class="hm-ico" data-fx="0.76" data-fy="0.8" style="background:linear-gradient(150deg,#B7CFF2,#5C86D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg></span><span class="hm-ico" data-fx="0.3" data-fy="0.12" style="background:linear-gradient(150deg,#6fa6ff,#2563c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></span><span class="hm-ico" data-fx="0.7" data-fy="0.1" style="background:linear-gradient(150deg,#a99cf7,#6C5CE3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><span class="hm-ico" data-fx="0.05" data-fy="0.34" style="background:linear-gradient(150deg,#86AEE8,#3a5fb8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span><span class="hm-ico" data-fx="0.95" data-fy="0.33" style="background:linear-gradient(150deg,#9b8cf5,#4b3bc0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 13.5 11.2 10h1.6l1.2 3.5M10.4 12.4h3.2"/></svg></span><span class="hm-ico" data-fx="0.36" data-fy="0.9" style="background:linear-gradient(150deg,#6C79A8,#2b3263)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg></span><span class="hm-ico" data-fx="0.62" data-fy="0.92" style="background:linear-gradient(150deg,#8B7CF0,#5C86D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></svg></span></div>
     <div class="hm-text">
-      <span class="hm-pill" id="hm-roles" aria-live="polite"><span class="hm-role">Computer Engineer</span></span>
+      <span class="hm-pill" data-en="Computer Engineer" data-ar="مهندسة حاسبات">Computer Engineer</span>
       <h1 data-en="Jana Alseraihi" data-ar="جنى السريحي">Jana Alseraihi</h1>
       <p class="hm-lead" data-en="Turning complex systems into secure, smart and simple ones." data-ar="أحوّل الأنظمة المعقّدة إلى أنظمة آمنة وذكية وسهلة.">Turning complex systems into secure, smart and simple ones.</p>
       <div class="hm-actions">
@@ -2029,6 +2031,7 @@
       <h2 data-en="From the plant floor to digital workflows" data-ar="من أرض المصنع إلى الأنظمة الرقمية">From the plant floor to digital workflows</h2>
     </div>
     <div class="hm-side hm-right">
+      <span class="hm-kicker" data-en="roles i’m aiming for" data-ar="المجالات التي أطمح إليها">roles i’m aiming for</span><div class="hm-roles"><span data-en="Cybersecurity Engineer" data-ar="مهندسة أمن سيبراني">Cybersecurity Engineer</span><span data-en="OT Engineer" data-ar="مهندسة تقنية تشغيلية (OT)">OT Engineer</span><span data-en="Digital Transformation" data-ar="التحوّل الرقمي">Digital Transformation</span><span data-en="Automation & Workflow" data-ar="الأتمتة وسير العمل">Automation & Workflow</span><span data-en="AI Engineer" data-ar="مهندسة ذكاء اصطناعي">AI Engineer</span></div>
       <p data-en="Networks, cybersecurity, automation and web apps: the skills I sharpened through hands-on OT work at SABIC YANPET." data-ar="الشبكات والأمن السيبراني والأتمتة وتطبيقات الويب: مهارات صقلتُها بالعمل الميداني في التقنية التشغيلية بسابك ينبت.">Networks, cybersecurity, automation and web apps: the skills I sharpened through hands-on OT work at SABIC YANPET.</p>
       <a class="hm-link" href="#skills"><span data-en="Explore skills" data-ar="استكشف المهارات">Explore skills</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
@@ -3734,28 +3737,6 @@
     window.addEventListener('resize', function(){ cur = -1; upd(); });
     upd();
   }
-})();
-</script>
-<script>
-(function(){
-  var pill = document.getElementById('hm-roles');
-  if (!pill) return;
-  var el = pill.querySelector('.hm-role');
-  var ROLES = {
-    en: ['Computer Engineer', 'Cybersecurity Engineer', 'OT Engineer', 'Digital Transformation Specialist', 'Automation & Workflow Engineer', 'AI Engineer'],
-    ar: ['مهندسة حاسبات', 'مهندسة أمن سيبراني', 'مهندسة تقنية تشغيلية (OT)', 'أخصائية تحوّل رقمي', 'مهندسة أتمتة وسير عمل', 'مهندسة ذكاء اصطناعي']
-  };
-  var i = 0;
-  function lang(){ return document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en'; }
-  function show(){ el.textContent = ROLES[lang()][i]; }
-  show();
-  var t = document.getElementById('lang-toggle');
-  if (t) t.addEventListener('click', function(){ setTimeout(show, 0); });
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(function(){
-    el.classList.add('out');
-    setTimeout(function(){ i = (i + 1) % ROLES.en.length; show(); el.classList.remove('out'); }, 350);
-  }, 2400);
 })();
 </script>
 </body>
