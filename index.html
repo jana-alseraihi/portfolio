@@ -1629,6 +1629,215 @@
   body.intro-active .side-resume,
   body.intro-active .sec-wheel{opacity:0;pointer-events:none;}
   body > nav, .side-resume, .sec-wheel{transition:opacity 0.4s ease;}
+
+  /* ---------- HOME: pinned hero with floating skills and phone ---------- */
+  .hero.home{display:block;min-height:0;padding:0;height:320vh;overflow:visible;overflow-x:clip;}
+  .hm-stage{position:sticky;top:0;height:100vh;overflow:hidden;}
+  .hm-stage #network-canvas{opacity:0.75;}
+  .hm-icons{position:absolute;inset:0;z-index:1;pointer-events:none;}
+  .hm-ico{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 14px 30px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.08);will-change:transform;}
+  .hm-ico svg{width:26px;height:26px;}
+  .hm-text{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;text-align:center;padding:0 24px;}
+  .hm-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(134,174,232,0.25);background:rgba(134,174,232,0.07);
+    font:500 12.5px/1 var(--font-mono);color:var(--blue-sky);backdrop-filter:blur(8px);}
+  .hm-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--purple-soft);box-shadow:0 0 10px var(--purple-soft);}
+  .hero.home h1{margin:22px auto 0;max-width:none;font-size:clamp(46px,8vw,96px);line-height:1.02;letter-spacing:-0.025em;}
+  .hm-lead{margin:18px auto 0;max-width:560px;font-size:clamp(16px,1.8vw,20px);color:var(--text-muted);}
+  .hm-actions{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .hm-side{position:absolute;top:50%;z-index:2;width:min(330px,calc(50vw - 330px));opacity:0;}
+  .hm-left{left:max(170px,calc(50% - 540px));}
+  .hm-right{right:max(48px,calc(50% - 540px));}
+  html[dir="rtl"] .hm-left{left:auto;right:max(48px,calc(50% - 540px));}
+  html[dir="rtl"] .hm-right{right:auto;left:max(170px,calc(50% - 540px));}
+  .hm-kicker{font:500 12px/1 var(--font-mono);color:var(--purple-soft);letter-spacing:0.06em;text-transform:uppercase;}
+  .hm-side h2{margin-top:14px;font:700 clamp(28px,3.2vw,42px)/1.08 var(--font-display);letter-spacing:-0.02em;color:var(--text-primary);}
+  html[lang="ar"] .hm-side h2{font-family:var(--font-arabic);line-height:1.3;}
+  .hm-side p{font-size:15.5px;color:var(--text-muted);line-height:1.65;}
+  .hm-link{margin-top:18px;display:inline-flex;align-items:center;gap:8px;color:var(--blue-sky);font:600 14px/1 var(--font-body);text-decoration:none;}
+  .hm-link svg{width:16px;height:16px;}
+  html[dir="rtl"] .hm-link svg{transform:scaleX(-1);}
+  .hm-phone{position:absolute;left:50%;top:50%;z-index:3;width:262px;height:540px;margin:-270px 0 0 -131px;will-change:transform;}
+  .ph-body{position:absolute;inset:0;border-radius:46px;padding:11px;background:linear-gradient(150deg,#3a3f52,#14161f 40%,#0b0c12);
+    box-shadow:0 0 0 1.5px #565c72, inset 0 0 0 1px rgba(255,255,255,0.08), 0 40px 90px rgba(0,0,0,0.55), 0 0 80px rgba(108,92,227,0.25);}
+  .ph-island{position:absolute;left:50%;top:21px;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:3;}
+  .ph-screen{position:relative;height:100%;border-radius:36px;overflow:hidden;padding:52px 16px 16px;direction:ltr;
+    background:radial-gradient(ellipse 90% 50% at 20% 0%,rgba(108,92,227,0.45),transparent 60%),radial-gradient(ellipse 80% 60% at 100% 30%,rgba(47,79,168,0.45),transparent 60%),linear-gradient(180deg,#0B0F28,#10163A);}
+  .ph-status{position:absolute;left:26px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--font-body);color:#fff;}
+  .ph-sig{display:flex;gap:2px;align-items:flex-end;}
+  .ph-sig i{width:3px;background:#fff;border-radius:1px;}
+  .ph-sig i:nth-child(1){height:4px}.ph-sig i:nth-child(2){height:6px}.ph-sig i:nth-child(3){height:8px}.ph-sig i:nth-child(4){height:10px}
+  .ph-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .ph-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#8B7CF0,#5C86D6);display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--font-display);color:#fff;}
+  .ph-head > span:last-child{display:flex;flex-direction:column;gap:3px;}
+  .ph-head b{font:700 14px/1.1 var(--font-display);color:#fff;}
+  .ph-head em{font:400 10.5px/1 var(--font-body);color:#9FACD6;font-style:normal;}
+  html[lang="ar"] .ph-head b, html[lang="ar"] .ph-head em, html[lang="ar"] .ph-tile em, html[lang="ar"] .ph-card{font-family:var(--font-arabic);}
+  .ph-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;}
+  .ph-tile{display:flex;flex-direction:column;align-items:center;gap:5px;}
+  .ph-tile i{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:0;transform:scale(0.6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 6px 14px rgba(0,0,0,0.3);transition:opacity 0.25s ease,transform 0.25s ease;}
+  .ph-tile.on i{opacity:1;transform:none;}
+  .ph-tile i svg{width:22px;height:22px;}
+  .ph-tile em{max-width:100%;overflow:hidden;text-overflow:ellipsis;font:500 9px/1.1 var(--font-body);color:#B7CFF2;font-style:normal;text-align:center;white-space:nowrap;}
+  .ph-card{position:absolute;left:16px;right:16px;bottom:30px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+    display:flex;flex-direction:column;gap:5px;font:400 10.5px/1.2 var(--font-body);color:#9FACD6;backdrop-filter:blur(10px);}
+  .ph-card b{font:700 14px/1.2 var(--font-display);color:#fff;}
+  .ph-bar{height:5px;border-radius:3px;background:rgba(255,255,255,0.12);overflow:hidden;}
+  .ph-bar i{display:block;height:100%;width:72%;border-radius:3px;background:linear-gradient(90deg,#8B7CF0,#86AEE8);}
+  .ph-home{position:absolute;left:50%;bottom:9px;width:96px;height:4px;margin-left:-48px;border-radius:2px;background:rgba(255,255,255,0.7);}
+  .hero.home .scroll-cue{z-index:4;}
+
+  /* ---------- HOW I WORK: bento ---------- */
+  .bento{padding:120px 0 100px;}
+  .bt-head{text-align:center;max-width:620px;margin:0 auto 52px;}
+  .bt-head h2{margin-top:14px;font-family:var(--font-display);font-weight:700;font-size:clamp(32px,4.4vw,52px);letter-spacing:-0.02em;line-height:1.08;}
+  html[lang="ar"] .bt-head h2{font-family:var(--font-arabic);}
+  .bt-head p{margin-top:12px;color:var(--text-muted);}
+  .bt-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(250px,auto);gap:18px;}
+  .bt-card{position:relative;overflow:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;
+    background:linear-gradient(180deg,rgba(134,174,232,0.08),rgba(134,174,232,0.03));border:1px solid var(--card-border);
+    opacity:0;transform:translateY(40px) scale(0.97);transition:opacity 0.7s ease,transform 0.8s cubic-bezier(.2,.8,.2,1),border-color 0.3s ease;}
+  .bt-card.in{opacity:1;transform:none;}
+  .bt-card:hover{border-color:var(--card-border-hover);}
+  .bt-card.wide{grid-column:span 2;}
+  .bt-card.tall{grid-row:span 2;}
+  .bt-k{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--font-mono);color:var(--purple-soft);text-transform:uppercase;letter-spacing:0.06em;}
+  html[lang="ar"] .bt-k{font-family:var(--font-arabic);letter-spacing:0;}
+  .bt-k svg{width:16px;height:16px;}
+  .bt-tx h3{margin-top:12px;font:700 22px/1.2 var(--font-display);color:var(--text-primary);}
+  html[lang="ar"] .bt-tx h3{font-family:var(--font-arabic);}
+  .bt-tx p{margin-top:8px;font-size:14.5px;color:var(--text-muted);line-height:1.6;}
+  .bt-vis{flex:1;display:flex;align-items:center;justify-content:center;min-height:110px;direction:ltr;}
+  .v-sec{width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px;}
+  .v-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(11,16,48,0.6);border:1px solid rgba(134,174,232,0.12);font:500 12.5px/1 var(--font-mono);color:var(--text-muted);}
+  .v-row b{flex:1;font-weight:500;color:var(--text-primary);}
+  .v-dot{width:8px;height:8px;border-radius:50%;background:#4fd18b;box-shadow:0 0 8px #4fd18b;}
+  .v-chip{padding:4px 9px;border-radius:999px;font:600 10.5px/1 var(--font-body);background:rgba(134,174,232,0.12);color:var(--blue-sky-soft);}
+  .v-chip.ok{background:rgba(79,209,139,0.14);color:#7ee2a8;}
+  .v-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;}
+  .v-flow span{padding:8px 11px;border-radius:10px;background:rgba(11,16,48,0.6);border:1px solid rgba(134,174,232,0.16);font:500 11.5px/1 var(--font-body);color:var(--text-primary);}
+  .v-flow span.ok{border-color:rgba(79,209,139,0.4);color:#7ee2a8;}
+  .v-flow i{width:14px;height:1.5px;background:var(--blue-sky);opacity:0.6;}
+  .v-bars{display:flex;align-items:flex-end;gap:8px;height:96px;}
+  .v-bars i{width:18px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#8B7CF0,#5C86D6);min-height:3px;}
+  .v-bars-l{display:flex;flex-direction:column;margin-left:16px;font:500 11px/1.3 var(--font-mono);color:var(--text-dim);}
+  .v-bars-l b{font:700 30px/1 var(--font-display);color:var(--text-primary);}
+  .v-apps{display:grid;grid-template-columns:repeat(4,52px);gap:14px;}
+  .v-apps i{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 10px 20px rgba(0,0,0,0.3);}
+  .v-apps i svg{width:24px;height:24px;}
+  .v-apps i.more{background:rgba(134,174,232,0.1);border:1px dashed rgba(134,174,232,0.35);color:var(--blue-sky);font:600 20px/1 var(--font-body);box-shadow:none;}
+  .v-ppl{display:flex;flex-direction:column;align-items:center;gap:14px;}
+  .v-avs{display:flex;}
+  .v-avs span{width:36px;height:36px;border-radius:50%;margin-left:-9px;border:2px solid #0f1436;display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--font-display);color:#fff;}
+  .v-avs span:first-child{margin-left:0;}
+  .v-avs span.more{width:auto;padding:0 10px;border-radius:18px;background:rgba(134,174,232,0.15);font:600 11px/1 var(--font-body);color:var(--blue-sky-soft);}
+  .v-ppl{flex-direction:row;flex-wrap:wrap;justify-content:center;}
+  .v-stat{display:flex;flex-direction:column;align-items:center;padding:0 10px;}
+  .v-stat b{font:700 26px/1 var(--font-display);color:var(--text-primary);}
+  .v-stat em{font:400 11px/1.4 var(--font-mono);color:var(--text-dim);font-style:normal;}
+  .v-net{width:100%;max-width:300px;height:auto;}
+
+  /* ---------- MY JOURNEY: sticky split ---------- */
+  .story{height:360vh;position:relative;}
+  .st-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;}
+  .st-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;width:100%;}
+  .st-chs{position:relative;margin-top:22px;min-height:250px;}
+  .st-ch{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity 0.5s ease,transform 0.6s cubic-bezier(.2,.8,.2,1);pointer-events:none;}
+  .st-ch.on{opacity:1;transform:none;pointer-events:auto;}
+  .st-k{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 var(--font-mono);color:var(--purple-soft);text-transform:uppercase;letter-spacing:0.06em;}
+  html[lang="ar"] .st-k{font-family:var(--font-arabic);letter-spacing:0;}
+  .st-k svg{width:18px;height:18px;}
+  .st-ch h3{margin-top:16px;font:700 clamp(30px,3.6vw,46px)/1.08 var(--font-display);letter-spacing:-0.02em;color:var(--text-primary);}
+  html[lang="ar"] .st-ch h3{font-family:var(--font-arabic);line-height:1.3;}
+  .st-ch p{margin-top:16px;max-width:440px;font-size:17px;color:var(--text-muted);line-height:1.65;}
+  .st-dots{display:flex;gap:8px;margin-top:10px;}
+  .st-dots i{width:26px;height:4px;border-radius:2px;background:rgba(134,174,232,0.2);transition:background 0.3s ease,width 0.3s ease;}
+  .st-dots i.on{width:44px;background:linear-gradient(90deg,#8B7CF0,#86AEE8);}
+  .st-frame{position:relative;aspect-ratio:1/0.92;border-radius:30px;overflow:hidden;border:1px solid var(--card-border);
+    background:radial-gradient(ellipse 70% 60% at 20% 10%,rgba(108,92,227,0.35),transparent 60%),radial-gradient(ellipse 70% 60% at 90% 90%,rgba(47,79,168,0.4),transparent 60%),rgba(11,16,48,0.6);}
+  .st-vis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:36px;opacity:0;transform:scale(0.96);transition:opacity 0.5s ease,transform 0.7s cubic-bezier(.2,.8,.2,1);direction:ltr;}
+  .st-vis.on{opacity:1;transform:none;}
+  .sv{width:100%;max-width:400px;padding:22px;border-radius:20px;background:rgba(246,247,252,0.96);color:#1d2340;box-shadow:0 30px 60px rgba(0,0,0,0.4);font-family:var(--font-body);}
+  .sv-h{display:flex;justify-content:space-between;align-items:center;font:700 15px/1.2 var(--font-display);margin-bottom:14px;}
+  .sv-course{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #e8eaf2;font-size:13px;}
+  .sv-course i{width:10px;height:34px;border-radius:5px;}
+  .sv-course b{flex:1;font-weight:600;}
+  .sv-course span{color:#7a809c;font-size:12px;}
+  .sv-asset{display:grid;grid-template-columns:1.3fr 1fr auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #e8eaf2;font-size:13px;}
+  .sv-asset b{font-weight:600;}
+  .sv-meter{height:7px;border-radius:4px;background:#eceef5;overflow:hidden;}
+  .sv-meter i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#6C5CE3,#5C86D6);}
+  .sv-asset em{font-style:normal;font-weight:600;color:#3a4066;font-size:12px;}
+  .sv-ot .v-chip.ok{background:#e3f6ec;color:#1d7a4a;}
+  .sv-build{padding:0;overflow:hidden;}
+  .sv-browser{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#e8eaf2;}
+  .sv-browser .tl{display:flex;gap:6px;}
+  .sv-browser .tl i{width:10px;height:10px;border-radius:50%;display:block;}
+  .sv-browser .tl .r{background:#ff5f57}.sv-browser .tl .y{background:#febc2e}.sv-browser .tl .g{background:#28c840}
+  .sv-url{flex:1;padding:6px 12px;border-radius:999px;background:#fff;font-size:12px;color:#5a6080;}
+  .sv-b{padding:18px 22px 20px;}
+  .sv-req{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #e8eaf2;font-size:13px;}
+  .sv-req b{font-weight:600;}
+  .sv .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:600;font-size:11px;}
+  .sv .p-ok{background:#e3f6ec;color:#1d7a4a;}.sv .p-wait{background:#fff3dc;color:#9a6400;}.sv .p-rev{background:#ece9ff;color:#5443c9;}
+  .sv-share{display:flex;flex-direction:column;align-items:center;gap:20px;background:transparent;box-shadow:none;}
+  .sv-slide{width:100%;padding:30px 26px;border-radius:18px;background:linear-gradient(140deg,#6C5CE3,#2F4FA8);color:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px rgba(0,0,0,0.4);}
+  .sv-slide span{font:500 11px/1 var(--font-mono);opacity:0.8;text-transform:uppercase;letter-spacing:0.08em;}
+  .sv-slide b{font:700 26px/1.15 var(--font-display);}
+  .sv-slide em{font-style:normal;font-size:13px;opacity:0.85;}
+  .sv-share .v-avs span{border-color:#141a45;}
+
+  /* ---------- FOOTER with curve ---------- */
+  footer.ft{position:relative;overflow:hidden;margin-top:20px;padding:110px 0 34px;border-top:none;background:linear-gradient(180deg,transparent,rgba(11,15,40,0.9) 30%,#080b1e);}
+  .ft-curve{position:absolute;left:0;top:20px;width:100%;height:calc(100% - 20px);pointer-events:none;}
+  .ft-curve path{stroke-dasharray:3000;stroke-dashoffset:3000;transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1);}
+  footer.ft.in .ft-curve path{stroke-dashoffset:0;}
+  .ft-grid{position:relative;display:grid;grid-template-columns:1.4fr 1.2fr auto;gap:18px;align-items:stretch;}
+  .ft-card{padding:26px;border-radius:24px;background:rgba(246,247,252,0.97);color:#1d2340;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px rgba(0,0,0,0.35);}
+  .ft-card h3{font:700 26px/1.15 var(--font-display);color:#1d2340;}
+  .ft-card h4{font:700 17px/1.2 var(--font-display);color:#1d2340;margin-bottom:4px;}
+  html[lang="ar"] .ft-card h3, html[lang="ar"] .ft-card h4{font-family:var(--font-arabic);}
+  .ft-card p{color:#4a5072;font-size:14.5px;line-height:1.6;}
+  .ft-card a{color:#3a4066;text-decoration:none;font-size:14px;word-break:break-all;}
+  .ft-card a:hover{color:#5443c9;}
+  .ft-card a.btn, .ft-card a.btn:hover{color:#fff;word-break:normal;}
+  .ft-main .btn{align-self:flex-start;margin-top:auto;}
+  .ft-muted{color:#7a809c;font-size:13px;}
+  .ft-soc{justify-content:center;align-items:center;gap:14px;padding:18px;}
+  .ft-soc a{width:46px;height:46px;border-radius:14px;background:#1d2340;color:#fff;display:flex;align-items:center;justify-content:center;transition:background 0.2s ease;}
+  .ft-soc a:hover{background:#6C5CE3;color:#fff;}
+  .ft-soc svg{width:20px;height:20px;}
+  .ft-bottom{position:relative;margin-top:28px;}
+  .ft-bottom p{font:400 12px/1 var(--font-mono);color:var(--text-dim);}
+
+  @media (max-width:900px){
+    .hero.home{height:auto;}
+    .hm-stage{position:relative;height:auto;min-height:100vh;padding:120px 0 60px;display:flex;flex-direction:column;align-items:center;gap:36px;}
+    .hm-text{position:relative;top:auto;transform:none;}
+    .hm-side{position:relative;top:auto;left:auto !important;right:auto !important;width:auto;max-width:520px;padding:0 24px;opacity:1;text-align:center;}
+    .hm-phone{position:relative;left:auto;top:auto;margin:0;transform:scale(0.92);}
+    .ph-tile i{opacity:1;transform:none;}
+    .hm-ico{display:none;}
+    .hero.home .scroll-cue{display:none;}
+    .bt-grid{grid-template-columns:1fr;}
+    .bt-card.wide,.bt-card.tall{grid-column:auto;grid-row:auto;}
+    .story{height:auto;}
+    .st-sticky{position:relative;height:auto;padding:80px 0;}
+    .st-grid{grid-template-columns:1fr;gap:0;}
+    .st-chs{min-height:0;}
+    .st-ch{position:relative;opacity:1;transform:none;margin-bottom:22px;}
+    .st-right,.st-dots{display:none;}
+    .ft-grid{grid-template-columns:1fr;}
+    .ft-soc{flex-direction:row;}
+  }
+  .st-inline{display:none;}
+  @media (max-width:900px){
+    .st-inline{display:block;margin-top:22px;padding:24px;border-radius:24px;border:1px solid var(--card-border);direction:ltr;
+      background:radial-gradient(ellipse 70% 60% at 20% 10%,rgba(108,92,227,0.35),transparent 60%),rgba(11,16,48,0.6);}
+    .st-inline .sv{max-width:none;}
+    .st-ch{margin-bottom:56px;}
+  }
 </style>
 </head>
 <body>
@@ -1656,6 +1865,8 @@
   <div class="sec-wheel-mark" aria-hidden="true"></div>
   <div class="sec-wheel-ring" id="sec-wheel-ring">
     <a class="sec-wheel-item" href="#top" data-target="top" style="--ic:#86AEE8"><span class="sec-wheel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="sec-wheel-label" data-en="Home" data-ar="الرئيسية">Home</span></a>
+    <a class="sec-wheel-item" href="#how" data-target="how" style="--ic:#8B7CF0"><span class="sec-wheel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="sec-wheel-label" data-en="How I work" data-ar="كيف أعمل">How I work</span></a>
+    <a class="sec-wheel-item" href="#journey" data-target="journey" style="--ic:#86AEE8"><span class="sec-wheel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="7" r="1.6"/></svg></span><span class="sec-wheel-label" data-en="Journey" data-ar="رحلتي">Journey</span></a>
     <a class="sec-wheel-item" href="#about" data-target="about" style="--ic:#B7CFF2"><span class="sec-wheel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span class="sec-wheel-label" data-en="About" data-ar="نبذة">About</span></a>
     <a class="sec-wheel-item" href="#impact" data-target="impact" style="--ic:#8B7CF0"><span class="sec-wheel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="sec-wheel-label" data-en="Impact" data-ar="الإنجازات">Impact</span></a>
     <a class="sec-wheel-item" href="#skills" data-target="skills" style="--ic:#5C86D6"><span class="sec-wheel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg></span><span class="sec-wheel-label" data-en="Skills" data-ar="المهارات">Skills</span></a>
@@ -1797,19 +2008,71 @@
   </div>
 </section>
 
-<header class="hero">
-  <canvas id="network-canvas" aria-hidden="true"></canvas>
-  <div class="hero-content">
-    <h1 data-en="Jana Alseraihi" data-ar="جنى السريحي">Jana Alseraihi</h1>
-    <p class="role" data-en="Computer Engineering | Networks &amp; Security Track | OT Trainee, Asset Engineering Department, YANPET" data-ar="هندسة حاسبات | مسار الشبكات والأمن | متدربة تقنية تشغيلية (OT) في قسم هندسة الأصول، ينبت">Computer Engineering | Networks &amp; Security Track | OT Trainee, Asset Engineering Department, YANPET</p>
-    <p class="tagline" data-en="Computer Engineering student specializing in Networks & Security at Yanbu Industrial College, with interests spanning OT, IT, cybersecurity, networking, web development, AI, data analysis, and digital transformation." data-ar="طالبة هندسة حاسبات متخصصة في مسار الشبكات والأمن في كلية ينبع الصناعية، باهتمامات تمتد لتشمل التقنية التشغيلية (OT) وتقنية المعلومات (IT) والأمن السيبراني والشبكات وتطوير الويب والذكاء الاصطناعي وتحليل البيانات والتحول الرقمي.">
-      Computer Engineering student specializing in Networks & Security at Yanbu Industrial College, with interests spanning OT, IT, cybersecurity, networking, web development, AI, data analysis, and digital transformation.
-    </p>
+<header class="hero home" id="home">
+  <div class="hm-stage">
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+    <div class="hm-icons" aria-hidden="true"><span class="hm-ico" data-fx="0.16" data-fy="0.24" style="background:linear-gradient(150deg,#8B7CF0,#5443c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="hm-ico" data-fx="0.82" data-fy="0.2" style="background:linear-gradient(150deg,#86AEE8,#2F4FA8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg></span><span class="hm-ico" data-fx="0.1" data-fy="0.56" style="background:linear-gradient(150deg,#7B6CF0,#3b2f9e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></span><span class="hm-ico" data-fx="0.9" data-fy="0.52" style="background:linear-gradient(150deg,#5C86D6,#2a4aa0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.6 15.8 11M8.2 17.4l7.6-4.4"/></svg></span><span class="hm-ico" data-fx="0.24" data-fy="0.78" style="background:linear-gradient(150deg,#4fbf8a,#1E7145)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg></span><span class="hm-ico" data-fx="0.76" data-fy="0.8" style="background:linear-gradient(150deg,#B7CFF2,#5C86D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg></span><span class="hm-ico" data-fx="0.3" data-fy="0.12" style="background:linear-gradient(150deg,#6fa6ff,#2563c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></span><span class="hm-ico" data-fx="0.7" data-fy="0.1" style="background:linear-gradient(150deg,#a99cf7,#6C5CE3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></span><span class="hm-ico" data-fx="0.05" data-fy="0.34" style="background:linear-gradient(150deg,#86AEE8,#3a5fb8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span><span class="hm-ico" data-fx="0.95" data-fy="0.33" style="background:linear-gradient(150deg,#9b8cf5,#4b3bc0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 13.5 11.2 10h1.6l1.2 3.5M10.4 12.4h3.2"/></svg></span><span class="hm-ico" data-fx="0.36" data-fy="0.9" style="background:linear-gradient(150deg,#6C79A8,#2b3263)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg></span><span class="hm-ico" data-fx="0.62" data-fy="0.92" style="background:linear-gradient(150deg,#8B7CF0,#5C86D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></svg></span></div>
+    <div class="hm-text">
+      <span class="hm-pill" data-en="OT Trainee · SABIC YANPET" data-ar="متدربة في التقنية التشغيلية · سابك ينبت">OT Trainee · SABIC YANPET</span>
+      <h1 data-en="Jana Alseraihi" data-ar="جنى السريحي">Jana Alseraihi</h1>
+      <p class="hm-lead" data-en="Securing and automating the systems industry runs on." data-ar="أؤمّن الأنظمة التي تقوم عليها الصناعة وأؤتمتها.">Securing and automating the systems industry runs on.</p>
+      <div class="hm-actions">
+        <a class="btn btn-primary" href="#projects" data-en="View my work" data-ar="شاهد أعمالي">View my work</a>
+        <a class="btn btn-ghost" href="#contact" data-en="Let’s talk" data-ar="لنتحدث">Let’s talk</a>
+      </div>
+    </div>
+    <div class="hm-side hm-left">
+      <span class="hm-kicker" data-en="my toolkit" data-ar="أدواتي">my toolkit</span>
+      <h2 data-en="From the plant floor to digital workflows" data-ar="من أرض المصنع إلى الأنظمة الرقمية">From the plant floor to digital workflows</h2>
+    </div>
+    <div class="hm-side hm-right">
+      <p data-en="Networks, cybersecurity, automation and web apps: the skills I use every day as an OT trainee at SABIC YANPET." data-ar="الشبكات والأمن السيبراني والأتمتة وتطبيقات الويب: مهارات أستخدمها كل يوم في تدريبي بالتقنية التشغيلية في سابك ينبت.">Networks, cybersecurity, automation and web apps: the skills I use every day as an OT trainee at SABIC YANPET.</p>
+      <a class="hm-link" href="#skills"><span data-en="Explore skills" data-ar="استكشف المهارات">Explore skills</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+    <div class="hm-phone" aria-hidden="true">
+      <div class="ph-body">
+        <div class="ph-island"></div>
+        <div class="ph-screen">
+          <div class="ph-status"><b>9:41</b><span class="ph-sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="ph-head"><span class="ph-av">J</span><span><b data-en="Jana’s toolkit" data-ar="أدوات جنى">Jana’s toolkit</b><em data-en="12 skills in use" data-ar="12 مهارة قيد الاستخدام">12 skills in use</em></span></div>
+          <div class="ph-grid"><span class="ph-tile"><i style="background:linear-gradient(150deg,#8B7CF0,#5443c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><em data-en="Security" data-ar="الأمن">Security</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#86AEE8,#2F4FA8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg></i><em data-en="Networks" data-ar="الشبكات">Networks</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#7B6CF0,#3b2f9e)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg></i><em data-en="Code" data-ar="البرمجة">Code</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#5C86D6,#2a4aa0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.6 15.8 11M8.2 17.4l7.6-4.4"/></svg></i><em data-en="Automation" data-ar="الأتمتة">Automation</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#4fbf8a,#1E7145)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg></i><em data-en="Excel" data-ar="إكسل">Excel</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#B7CFF2,#5C86D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg></i><em data-en="Power BI" data-ar="Power BI">Power BI</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#6fa6ff,#2563c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></i><em data-en="Web" data-ar="الويب">Web</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#a99cf7,#6C5CE3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg></i><em data-en="OT" data-ar="OT">OT</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#86AEE8,#3a5fb8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></i><em data-en="Data" data-ar="البيانات">Data</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#9b8cf5,#4b3bc0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 13.5 11.2 10h1.6l1.2 3.5M10.4 12.4h3.2"/></svg></i><em data-en="AI" data-ar="AI">AI</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#6C79A8,#2b3263)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg></i><em data-en="Cisco" data-ar="Cisco">Cisco</em></span><span class="ph-tile"><i style="background:linear-gradient(150deg,#8B7CF0,#5C86D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></svg></i><em data-en="Workflows" data-ar="سير العمل">Workflows</em></span></div>
+          <div class="ph-card"><span data-en="This week" data-ar="هذا الأسبوع">This week</span><b data-en="5 workflows automated" data-ar="5 مسارات عمل مؤتمتة">5 workflows automated</b><span class="ph-bar"><i></i></span></div>
+          <div class="ph-home"></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="line"></span><span data-en="scroll" data-ar="مرّر للأسفل">scroll</span></div>
   </div>
-  <div class="scroll-cue"><span class="line"></span><span data-en="scroll" data-ar="مرّر للأسفل">scroll</span></div>
 </header>
 
 <main>
+
+<section id="how" class="bento">
+  <div class="wrap">
+    <div class="bt-head">
+      <span class="tag" data-en="[ how i work ]" data-ar="[ كيف أعمل ]">[ how i work ]</span>
+      <h2 data-en="How I work" data-ar="كيف أعمل">How I work</h2>
+      <p data-en="Six things I bring to every team, with the results behind them." data-ar="ستة أمور أقدّمها لكل فريق، مع النتائج التي تثبتها.">Six things I bring to every team, with the results behind them.</p>
+    </div>
+    <div class="bt-grid">
+      <article class="bt-card wide"><div class="bt-vis" aria-hidden="true"><div class="v-sec"><div class="v-row"><span class="v-dot"></span><b>DCS-HMI-01</b><span class="v-chip ok">AV02 ✓</span></div><div class="v-row"><span class="v-dot"></span><b>ENG-WS-03</b><span class="v-chip ok">AV02 ✓</span></div><div class="v-row"><span class="v-dot"></span><b>HIST-SRV-02</b><span class="v-chip ok">AV02 ✓</span></div></div></div><div class="bt-tx"><span class="bt-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-en="Secure" data-ar="أؤمّن">Secure</span></span><h3 data-en="Protecting OT assets" data-ar="حماية أصول التقنية التشغيلية">Protecting OT assets</h3><p data-en="Supported a security upgrade across 3+ OT assets and gave awareness sessions on phishing and unknown USB devices." data-ar="دعمتُ ترقية أمنية لأكثر من 3 أصول تشغيلية، وقدّمتُ جلسات توعية عن التصيّد الاحتيالي وأجهزة USB المجهولة.">Supported a security upgrade across 3+ OT assets and gave awareness sessions on phishing and unknown USB devices.</p></div></article>
+      <article class="bt-card "><div class="bt-vis" aria-hidden="true"><div class="v-flow"><span>Form</span><i></i><span>Supervisor</span><i></i><span>Manager</span><i></i><span class="ok">Done ✓</span></div></div><div class="bt-tx"><span class="bt-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.6 15.8 11M8.2 17.4l7.6-4.4"/></svg><span data-en="Automate" data-ar="أؤتمت">Automate</span></span><h3 data-en="5 approval workflows" data-ar="5 مسارات موافقة">5 approval workflows</h3><p data-en="Replaced paper forms and long email chains with automated approvals." data-ar="استبدلتُ النماذج الورقية وسلاسل البريد الطويلة بموافقات مؤتمتة.">Replaced paper forms and long email chains with automated approvals.</p></div></article>
+      <article class="bt-card tall"><div class="bt-vis" aria-hidden="true"><div class="v-apps"><i style="background:linear-gradient(150deg,#4fbf8a,#1E7145)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg></i><i style="background:linear-gradient(150deg,#8B7CF0,#5443c9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.3 2.4 2.4 4.8-5"/></svg></i><i style="background:linear-gradient(150deg,#86AEE8,#4a74c4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></i><i style="background:linear-gradient(150deg,#5C86D6,#2a4aa0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.6 15.8 11M8.2 17.4l7.6-4.4"/></svg></i><i style="background:linear-gradient(150deg,#a99cf7,#6C5CE3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></i><i style="background:linear-gradient(150deg,#86AEE8,#3a5fb8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></i><i style="background:linear-gradient(150deg,#B7CFF2,#5C86D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg></i><i class="more">+</i></div></div><div class="bt-tx"><span class="bt-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M4 15h16M9.5 4v16"/></svg><span data-en="Transform" data-ar="أحوّل">Transform</span></span><h3 data-en="7 digital systems" data-ar="7 أنظمة رقمية">7 digital systems</h3><p data-en="Systems that make work faster and files and records easy to find." data-ar="أنظمة تسرّع العمل وتجعل الوصول إلى الملفات والسجلات سهلًا.">Systems that make work faster and files and records easy to find.</p></div></article>
+      <article class="bt-card "><div class="bt-vis" aria-hidden="true"><div class="v-bars"><i style="height:92%"></i><i style="height:80%"></i><i style="height:64%"></i><i style="height:48%"></i><i style="height:30%"></i><i style="height:14%"></i><i style="height:0%"></i></div><div class="v-bars-l"><span>manual entry</span><b>0%</b></div></div><div class="bt-tx"><span class="bt-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg><span data-en="Analyze" data-ar="أحلّل">Analyze</span></span><h3 data-en="100% less manual entry" data-ar="إلغاء الإدخال اليدوي كليًا">100% less manual entry</h3><p data-en="A weekly report that now builds itself from live data." data-ar="تقرير أسبوعي يُعَدّ تلقائيًا من البيانات مباشرة.">A weekly report that now builds itself from live data.</p></div></article>
+      <article class="bt-card "><div class="bt-vis" aria-hidden="true"><div class="v-ppl"><div class="v-avs"><span style="background:#8B7CF0">R</span><span style="background:#5C86D6">N</span><span style="background:#86AEE8">L</span><span style="background:#6C5CE3">S</span><span style="background:#2F4FA8">M</span><span style="background:#a99cf7">A</span><span class="more">+270</span></div><div class="v-stat"><b>276+</b><em>event app users</em></div><div class="v-stat"><b>20+</b><em>monthly voters</em></div></div></div><div class="bt-tx"><span class="bt-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg><span data-en="Build" data-ar="أبني">Build</span></span><h3 data-en="Web apps people use" data-ar="تطبيقات ويب يستخدمها الناس">Web apps people use</h3><p data-en="An event app for 276+ participants and a voting site used by 20+ members a month." data-ar="تطبيق فعاليات استخدمه أكثر من 276 مشاركًا، وموقع تصويت يستخدمه أكثر من 20 عضوًا شهريًا.">An event app for 276+ participants and a voting site used by 20+ members a month.</p></div></article>
+      <article class="bt-card wide"><div class="bt-vis" aria-hidden="true"><svg class="v-net" viewBox="0 0 220 120"><g stroke="rgba(134,174,232,0.5)" stroke-width="1.2"><path d="M110 20 50 60M110 20l60 40M50 60 30 100M50 60l40 40M170 60l-20 40M170 60l30 40"/></g><circle cx="110" cy="20" r="9" fill="#8B7CF0"/><circle cx="50" cy="60" r="7" fill="#5C86D6"/><circle cx="170" cy="60" r="7" fill="#5C86D6"/><circle cx="30" cy="100" r="5" fill="#86AEE8"/><circle cx="90" cy="100" r="5" fill="#86AEE8"/><circle cx="150" cy="100" r="5" fill="#86AEE8"/><circle cx="200" cy="100" r="5" fill="#86AEE8"/></svg></div><div class="bt-tx"><span class="bt-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg><span data-en="Connect" data-ar="أربط">Connect</span></span><h3 data-en="Networks, PCs and control systems" data-ar="الشبكات والحواسيب وأنظمة التحكم">Networks, PCs and control systems</h3><p data-en="Set up 4 PCs with the standard Windows image, configured routers, and supported a control system upgrade during the plant turnaround." data-ar="جهّزتُ 4 حواسيب بنسخة Windows المعتمدة، وهيّأتُ الموجّهات، ودعمتُ ترقية نظام تحكم خلال الإيقاف الدوري للمصنع.">Set up 4 PCs with the standard Windows image, configured routers, and supported a control system upgrade during the plant turnaround.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="story">
+  <div class="st-sticky">
+    <div class="wrap st-grid">
+      <div class="st-left"><span class="tag" data-en="[ my journey ]" data-ar="[ رحلتي ]">[ my journey ]</span><div class="st-chs"><div class="st-ch" data-i="0"><span class="st-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span data-en="Learn" data-ar="أتعلّم">Learn</span></span><h3 data-en="Computer Engineering, Networks & Security" data-ar="هندسة الحاسبات، مسار الشبكات والأمن">Computer Engineering, Networks & Security</h3><p data-en="At Yanbu Industrial College I study how networks are built, secured and kept running." data-ar="في كلية ينبع الصناعية أدرس كيف تُبنى الشبكات وتُؤمَّن وتبقى عاملة.">At Yanbu Industrial College I study how networks are built, secured and kept running.</p><div class="st-inline" aria-hidden="true"><div class="sv sv-learn"><div class="sv-h">Semester plan</div><div class="sv-course"><i style="background:#8B7CF0"></i><b>Network Security</b><span>In progress</span></div><div class="sv-course"><i style="background:#5C86D6"></i><b>Routing & Switching</b><span>Completed</span></div><div class="sv-course"><i style="background:#86AEE8"></i><b>Embedded Systems</b><span>Completed</span></div><div class="sv-course"><i style="background:#6C5CE3"></i><b>VLSI Design</b><span>Completed</span></div></div></div></div><div class="st-ch" data-i="1"><span class="st-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></svg><span data-en="Train" data-ar="أتدرّب">Train</span></span><h3 data-en="OT trainee at SABIC YANPET" data-ar="متدربة في التقنية التشغيلية بسابك ينبت">OT trainee at SABIC YANPET</h3><p data-en="In the Asset Engineering Department I work on OT security, digital transformation and plant systems." data-ar="في إدارة هندسة الأصول أعمل على أمن التقنية التشغيلية والتحول الرقمي وأنظمة المصنع.">In the Asset Engineering Department I work on OT security, digital transformation and plant systems.</p><div class="st-inline" aria-hidden="true"><div class="sv sv-ot"><div class="sv-h">Plant assets <span class="v-chip ok">All healthy</span></div><div class="sv-asset"><b>DCS network</b><span class="sv-meter"><i style="width:98%"></i></span><em>98%</em></div><div class="sv-asset"><b>Engineering stations</b><span class="sv-meter"><i style="width:94%"></i></span><em>94%</em></div><div class="sv-asset"><b>Historian servers</b><span class="sv-meter"><i style="width:96%"></i></span><em>96%</em></div><div class="sv-asset"><b>Patch compliance</b><span class="sv-meter"><i style="width:94%"></i></span><em>94%</em></div></div></div></div><div class="st-ch" data-i="2"><span class="st-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 8-4 4 4 4M15 8l4 4-4 4"/></svg><span data-en="Build" data-ar="أبني">Build</span></span><h3 data-en="Systems and web apps" data-ar="أنظمة وتطبيقات ويب">Systems and web apps</h3><p data-en="I turn slow, manual processes into tools people actually like using." data-ar="أحوّل الإجراءات اليدوية البطيئة إلى أدوات يحب الناس استخدامها.">I turn slow, manual processes into tools people actually like using.</p><div class="st-inline" aria-hidden="true"><div class="sv sv-build"><div class="sv-browser"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="sv-url">approvals.app</span></div><div class="sv-b"><div class="sv-h">Requests</div><div class="sv-req"><b>Software installation</b><span class="pill p-ok">Approved</span></div><div class="sv-req"><b>Remote access</b><span class="pill p-rev">In review</span></div><div class="sv-req"><b>New account</b><span class="pill p-wait">Pending</span></div></div></div></div></div><div class="st-ch" data-i="3"><span class="st-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-en="Share" data-ar="أشارك">Share</span></span><h3 data-en="Talks and community" data-ar="عروض ومجتمع">Talks and community</h3><p data-en="From cybersecurity awareness sessions to Toastmasters, I enjoy helping others learn." data-ar="من جلسات التوعية بالأمن السيبراني إلى Toastmasters، أحب مساعدة الآخرين على التعلّم.">From cybersecurity awareness sessions to Toastmasters, I enjoy helping others learn.</p><div class="st-inline" aria-hidden="true"><div class="sv sv-share"><div class="sv-slide"><span>Cybersecurity Awareness</span><b>Think before you plug in</b><em>Unknown USB devices · Phishing</em></div><div class="v-avs"><span style="background:#8B7CF0">R</span><span style="background:#5C86D6">N</span><span style="background:#86AEE8">L</span><span style="background:#6C5CE3">S</span><span style="background:#2F4FA8">M</span><span class="more">+40</span></div></div></div></div></div><div class="st-dots"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></div></div>
+      <div class="st-right"><div class="st-frame"><div class="st-vis" data-i="0"><div class="sv sv-learn"><div class="sv-h">Semester plan</div><div class="sv-course"><i style="background:#8B7CF0"></i><b>Network Security</b><span>In progress</span></div><div class="sv-course"><i style="background:#5C86D6"></i><b>Routing & Switching</b><span>Completed</span></div><div class="sv-course"><i style="background:#86AEE8"></i><b>Embedded Systems</b><span>Completed</span></div><div class="sv-course"><i style="background:#6C5CE3"></i><b>VLSI Design</b><span>Completed</span></div></div></div><div class="st-vis" data-i="1"><div class="sv sv-ot"><div class="sv-h">Plant assets <span class="v-chip ok">All healthy</span></div><div class="sv-asset"><b>DCS network</b><span class="sv-meter"><i style="width:98%"></i></span><em>98%</em></div><div class="sv-asset"><b>Engineering stations</b><span class="sv-meter"><i style="width:94%"></i></span><em>94%</em></div><div class="sv-asset"><b>Historian servers</b><span class="sv-meter"><i style="width:96%"></i></span><em>96%</em></div><div class="sv-asset"><b>Patch compliance</b><span class="sv-meter"><i style="width:94%"></i></span><em>94%</em></div></div></div><div class="st-vis" data-i="2"><div class="sv sv-build"><div class="sv-browser"><span class="tl"><i class="r"></i><i class="y"></i><i class="g"></i></span><span class="sv-url">approvals.app</span></div><div class="sv-b"><div class="sv-h">Requests</div><div class="sv-req"><b>Software installation</b><span class="pill p-ok">Approved</span></div><div class="sv-req"><b>Remote access</b><span class="pill p-rev">In review</span></div><div class="sv-req"><b>New account</b><span class="pill p-wait">Pending</span></div></div></div></div><div class="st-vis" data-i="3"><div class="sv sv-share"><div class="sv-slide"><span>Cybersecurity Awareness</span><b>Think before you plug in</b><em>Unknown USB devices · Phishing</em></div><div class="v-avs"><span style="background:#8B7CF0">R</span><span style="background:#5C86D6">N</span><span style="background:#86AEE8">L</span><span style="background:#6C5CE3">S</span><span style="background:#2F4FA8">M</span><span class="more">+40</span></div></div></div></div></div>
+    </div>
+  </div>
+</section>
 
   <hr class="divider">
 
@@ -2500,10 +2763,15 @@
 
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <p data-en="© 2026 Jana Alseraihi" data-ar="© 2026 جنى السريحي">© 2026 Jana Alseraihi</p>
+<footer class="ft">
+  <svg class="ft-curve" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ftg" x1="0" x2="1"><stop offset="0" stop-color="#6C5CE3"/><stop offset="0.5" stop-color="#8B7CF0"/><stop offset="1" stop-color="#5C86D6"/></linearGradient></defs>
+    <path d="M-40 300 C 120 80, 300 60, 330 210 S 520 420, 600 250 S 760 -10, 880 140 S 1060 380, 1240 120" fill="none" stroke="url(#ftg)" stroke-width="46" stroke-linecap="round" opacity="0.9"/></svg>
+  <div class="wrap ft-grid">
+    <div class="ft-card ft-main"><h3 data-en="Let’s build something" data-ar="لنبنِ شيئًا معًا">Let’s build something</h3><p data-en="Open to internships, projects and conversations about OT, security and automation." data-ar="منفتحة على فرص التدريب والمشاريع والنقاشات حول التقنية التشغيلية والأمن والأتمتة.">Open to internships, projects and conversations about OT, security and automation.</p><a class="btn btn-primary" href="https://www.linkedin.com/in/engjanamohammad" target="_blank" rel="noopener" data-en="Connect on LinkedIn" data-ar="تواصل عبر لينكدإن">Connect on LinkedIn</a></div>
+    <div class="ft-card"><h4 data-en="Contacts" data-ar="التواصل">Contacts</h4><a href="mailto:janamohammadalharbi@gmail.com">janamohammadalharbi@gmail.com</a><a href="https://www.linkedin.com/in/engjanamohammad" target="_blank" rel="noopener">linkedin.com/in/engjanamohammad</a><span class="ft-muted" data-en="Yanbu, Saudi Arabia" data-ar="ينبع، المملكة العربية السعودية">Yanbu, Saudi Arabia</span></div>
+    <div class="ft-card ft-soc"><a href="https://www.linkedin.com/in/engjanamohammad" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a><a href="mailto:janamohammadalharbi@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a><a href="#home" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
   </div>
+  <div class="wrap ft-bottom"><p data-en="© 2026 Jana Alseraihi" data-ar="© 2026 جنى السريحي">© 2026 Jana Alseraihi</p></div>
 </footer>
 
 <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
@@ -2512,7 +2780,7 @@
 (function(){
   var canvas = document.getElementById('network-canvas');
   var ctx = canvas.getContext('2d');
-  var hero = document.querySelector('.hero');
+  var hero = canvas.parentNode;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W, H, nodes = [];
   var mouse = { x: null, y: null };
@@ -3354,6 +3622,114 @@
     measure();
     render(0);
     idleLoop();
+  }
+})();
+</script>
+<script>
+(function(){
+  var home = document.getElementById('home');
+  if (!home) return;
+  var stage = home.querySelector('.hm-stage');
+  var text = home.querySelector('.hm-text');
+  var phone = home.querySelector('.hm-phone');
+  var sides = Array.prototype.slice.call(home.querySelectorAll('.hm-side'));
+  var icons = Array.prototype.slice.call(home.querySelectorAll('.hm-ico'));
+  var tiles = Array.prototype.slice.call(home.querySelectorAll('.ph-tile'));
+  var cue = home.querySelector('.scroll-cue');
+  var wide = window.matchMedia('(min-width: 901px)');
+
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function seg(p, a, b){ return clamp((p - a) / (b - a)); }
+  function ease(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+
+  var W, H, base = [];
+  function measure(){
+    W = stage.offsetWidth; H = stage.offsetHeight;
+    base = icons.map(function(el){
+      var x = parseFloat(el.getAttribute('data-fx')) * W, y = parseFloat(el.getAttribute('data-fy')) * H;
+      return { x: x, y: y, dx: x - W / 2, dy: y - H / 2, s: 0.85 + Math.random() * 0.3, ph: Math.random() * 6.28 };
+    });
+  }
+
+  function render(now){
+    if (!wide.matches){
+      icons.forEach(function(el){ el.style.transform = ''; });
+      phone.style.transform = ''; text.style.opacity = ''; text.style.transform = '';
+      sides.forEach(function(el){ el.style.opacity = ''; el.style.transform = ''; });
+      return;
+    }
+    var r = home.getBoundingClientRect();
+    var p = clamp(-r.top / (home.offsetHeight - H));
+    var t = (now || 0) / 1000;
+
+    // headline leaves, the phone rises to the centre
+    var out = ease(seg(p, 0.16, 0.36));
+    text.style.opacity = (1 - out).toFixed(3);
+    text.style.transform = 'translateY(calc(-50% - ' + (out * 90).toFixed(1) + 'px)) scale(' + (1 - out * 0.06).toFixed(3) + ')';
+    var rise = ease(seg(p, 0, 0.42));
+    var py = lerp(H * 0.78, 0, rise);
+    phone.style.transform = 'translate3d(0,' + py.toFixed(1) + 'px,0) rotate(' + lerp(-6, 0, rise).toFixed(2) + 'deg)';
+    cue.style.opacity = (1 - seg(p, 0, 0.06)).toFixed(2);
+
+    // side copy appears once the phone has landed
+    var sv = ease(seg(p, 0.52, 0.68));
+    sides.forEach(function(el, i){
+      el.style.opacity = sv.toFixed(3);
+      el.style.transform = 'translateY(calc(-50% + ' + ((1 - sv) * 30).toFixed(1) + 'px))';
+    });
+
+    // icons float, spread a little, then fly into the phone's grid
+    var spread = ease(seg(p, 0, 0.3));
+    var sr = stage.getBoundingClientRect();
+    icons.forEach(function(el, i){
+      var b = base[i];
+      var bob = Math.sin(t * 1.1 + b.ph) * 6;
+      var x = b.x + b.dx * 0.12 * spread, y = b.y + b.dy * 0.12 * spread + bob;
+      var f = ease(seg(p, 0.36 + i * 0.014, 0.52 + i * 0.014));
+      var tr = tiles[i].firstChild.getBoundingClientRect();
+      var tx = tr.left + tr.width / 2 - sr.left, ty = tr.top + tr.height / 2 - sr.top;
+      var X = lerp(x, tx, f), Y = lerp(y, ty, f);
+      var s = lerp(b.s, tr.width / 54, f);
+      el.style.transform = 'translate3d(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ') rotate(' + ((1 - f) * Math.sin(b.ph) * 10).toFixed(1) + 'deg)';
+      el.style.opacity = f >= 1 ? '0' : '1';
+      tiles[i].classList.toggle('on', f >= 1);
+    });
+  }
+
+  function loop(now){ render(now); requestAnimationFrame(loop); }
+  window.addEventListener('resize', measure);
+  measure();
+  requestAnimationFrame(loop);
+
+  // bento cards and footer curve reveal
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.18 });
+    document.querySelectorAll('.bt-card').forEach(function(el, i){ el.style.transitionDelay = (i % 3) * 0.08 + 's'; io.observe(el); });
+    var ft = document.querySelector('footer.ft'); if (ft) io.observe(ft);
+  } else {
+    document.querySelectorAll('.bt-card, footer.ft').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // journey: pinned split that swaps chapters as you scroll
+  var story = document.getElementById('journey');
+  if (story){
+    var chs = story.querySelectorAll('.st-ch'), vis = story.querySelectorAll('.st-vis'), dots = story.querySelectorAll('.st-dots i');
+    var cur = -1;
+    function upd(){
+      if (!wide.matches) return;
+      var r = story.getBoundingClientRect();
+      var p = clamp(-r.top / (story.offsetHeight - window.innerHeight));
+      var i = Math.min(chs.length - 1, Math.floor(p * chs.length));
+      if (i === cur) return;
+      cur = i;
+      [chs, vis, dots].forEach(function(list){ Array.prototype.forEach.call(list, function(el, j){ el.classList.toggle('on', j === i); }); });
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', function(){ cur = -1; upd(); });
+    upd();
   }
 })();
 </script>
